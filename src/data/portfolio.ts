@@ -133,18 +133,18 @@ export const services = [
 export const credentials = [
   {
     number: '01',
-    title: 'Coordinador de Admisiones — U. El Bosque',
-    subtitle: 'Dirección del sistema de admisiones · Facultad de Creación y Comunicación · 2025–presente'
+    title: 'Profesor de posgrado — ESEIT, Escuela Superior de Empresa, Ingeniería y Tecnología',
+    subtitle: 'Gerencia Comercial · Marketing e Inteligencia Artificial · 2026–presente'
   },
   {
     number: '02',
-    title: 'Profesor de planta — U. El Bosque',
-    subtitle: 'Pregrado en Diseño de Comunicación · dirijo el Laboratorio de Contenidos · 2025–presente'
+    title: 'Coordinador de Admisiones — Universidad El Bosque',
+    subtitle: 'Dirección del sistema de admisiones · Facultad de Creación y Comunicación · 2025–2026'
   },
   {
     number: '03',
-    title: 'Profesor de posgrado — ESEIT',
-    subtitle: 'Gerencia Comercial · Marketing e Inteligencia Artificial · 2026–presente'
+    title: 'Profesor — Universidad El Bosque',
+    subtitle: 'Pregrado en Diseño de Comunicación · 2025–2026'
   },
   {
     number: '04',
