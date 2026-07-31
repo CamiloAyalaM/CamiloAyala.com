@@ -28,7 +28,7 @@ export const faqs: FaqItem[] = [
   {
     question: '¿Qué experiencia tiene en inteligencia artificial y transformación digital?',
     answer:
-      'Es Magíster en Diseño con investigación publicada sobre diseño generativo e IA, e integra inteligencia artificial, analítica de datos, SEO/SEM y Salesforce en procesos creativos y de negocio con resultados medibles.',
+      'Es Magíster en Diseño con investigación publicada sobre diseño generativo e IA, e integra inteligencia artificial, analítica de datos, SEO/SEM y Salesforce en procesos creativos y de negocio con resultados medibles. Su enfoque es directivo más que técnico: decidir dónde la IA aporta al negocio, verificar lo que produce antes de decidir con ello y acompañar a los equipos en la adopción.',
   },
   {
     question: '¿Cómo puedo contactarlo para un proyecto?',
