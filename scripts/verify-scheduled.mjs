@@ -60,14 +60,21 @@ if (!existsSync(progPath)) {
 }
 const programados = JSON.parse(readFileSync(progPath, 'utf8'));
 
-/** Casa cada entrada del calendario con lo que LinkedIn tiene programado. */
-const esperadas = calendario.entradas.map((e) => ({
-  ...e,
-  pieza: piezas.piezas.find((p) => p.slug === e.slug),
-}));
-
 const usados = new Set();
 const problemas = [];
+
+/** Casa cada entrada del calendario con lo que LinkedIn tiene programado. */
+const esperadas = [];
+for (const e of calendario.entradas) {
+  const pieza = piezas.piezas.find((p) => p.slug === e.slug);
+  if (!pieza) {
+    // Se reporta y se sigue: la salida debe ser la lista completa de
+    // discrepancias, no la primera que aparezca.
+    problemas.push(`[${e.slug}] está en calendario.json pero no existe en piezas.json.`);
+    continue;
+  }
+  esperadas.push({ ...e, pieza });
+}
 
 for (const e of esperadas) {
   // Primero por fecha y hora; luego se confirma con las primeras palabras del caption.
@@ -88,7 +95,7 @@ for (const e of esperadas) {
   }
   usados.add(idx);
 
-  const inicio = e.pieza.caption.split('\n')[0].slice(0, 24).toLowerCase();
+  const inicio = (e.pieza.caption ?? '').split('\n')[0].slice(0, 24).toLowerCase();
   const texto = (programados[idx].texto ?? '').toLowerCase();
   if (inicio && !texto.includes(inicio.slice(0, 16))) {
     problemas.push(

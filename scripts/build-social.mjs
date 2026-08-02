@@ -67,7 +67,28 @@ function textoDeLaPieza(p) {
 }
 
 function validar(p) {
-  const id = p.slug;
+  const id = p.slug ?? '(sin slug)';
+
+  // Un campo obligatorio ausente debe salir como error de validación, con el
+  // resto de las piezas revisadas, no como un TypeError que aborta la corrida.
+  if (!p.slug) errors.push('[?] una pieza no tiene slug.');
+  if (typeof p.caption !== 'string' || !p.caption.trim()) {
+    errors.push(`[${id}] falta el caption, o no es texto.`);
+    return;
+  }
+  if (!PLANTILLAS[p.template]) {
+    errors.push(`[${id}] plantilla desconocida: "${p.template}".`);
+    return;
+  }
+  if (!p.tono) errors.push(`[${id}] falta el tono.`);
+  if (!p.kicker) errors.push(`[${id}] falta el kicker.`);
+  if (p.template === 'stat' && !p.stat) errors.push(`[${id}] plantilla stat sin bloque "stat".`);
+  if (p.template === 'quote' && !p.quote) errors.push(`[${id}] plantilla quote sin bloque "quote".`);
+  if (p.template === 'carousel' && !Array.isArray(p.slides)) errors.push(`[${id}] carrusel sin láminas.`);
+  if (['post', 'story', 'banner', 'carousel'].includes(p.template) && !p.headline) {
+    errors.push(`[${id}] plantilla ${p.template} sin headline.`);
+  }
+
   const permitidas = baseAllowed();
 
   for (const pid of p.proofs ?? []) {
@@ -105,6 +126,8 @@ function validar(p) {
 
   const emojis = (p.caption.match(/\p{Extended_Pictographic}/gu) ?? []).length;
   if (emojis > 1) errors.push(`[${id}] ${emojis} emojis; el máximo es 1.`);
+
+  if (!Array.isArray(p.hashtags)) errors.push(`[${id}] hashtags debe ser una lista.`);
 
   const rangos = { post: [900, 1300], stat: [400, 700], quote: [300, 500], carousel: [500, 800], story: [200, 400], banner: [0, 400] };
   const [lo, hi] = rangos[p.template] ?? [0, 3000];

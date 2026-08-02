@@ -93,7 +93,9 @@ for (const m of manifiesto) {
 
   // 1. QA sobre el DOM renderizado.
   const dom = chrome([`--window-size=${m.canvas.w + chromeOffset.dx},${m.canvas.h + chromeOffset.dy}`, '--dump-dom'], file);
-  const qm = /<pre id="qa" hidden="">([\s\S]*?)<\/pre>/.exec(dom);
+  // Tolerante con cómo cada versión de Chrome serialice el atributo hidden
+  // (hidden, hidden="", hidden="hidden") y con el orden de los atributos.
+  const qm = /<pre\b[^>]*\bid=["']?qa["']?[^>]*>([\s\S]*?)<\/pre>/i.exec(dom);
   if (!qm) {
     problemas.push(`[${m.slug}] el QA no corrió; la página no se renderizó bien.`);
     continue;

@@ -54,16 +54,24 @@ const PAGINA_PUENTE = `<!doctype html><meta charset="utf-8">
     var b = await r.blob();
     payload.push({ name: files[i], type: b.type, buf: await b.arrayBuffer() });
   }
-  window.opener.postMessage({ __caBridge: true, files: payload }, '*');
+  // El destino es la pestaña de LinkedIn; se acota en vez de usar '*'.
+  window.opener.postMessage({ __caBridge: true, files: payload }, 'https://www.linkedin.com');
   document.getElementById('s').textContent = 'Enviado. Puedes cerrar.';
 })();
 </script>`;
 
 /** Se inyecta UNA vez por sesión de navegador en la pestaña de LinkedIn. */
 const LISTENER = `
+var ORIGEN = 'http://localhost:${PORT}';
+
 window.addEventListener('message', function (ev) {
+  // Este handler pega archivos en el composer, así que solo escucha al puente.
+  // Sin esta comprobación, cualquier ventana capaz de hacer postMessage a la
+  // pestaña de LinkedIn podría inyectar adjuntos.
+  if (ev.origin !== ORIGEN) return;
   var d = ev.data;
   if (!d || !d.__caBridge) return;
+  if (!Array.isArray(d.files)) return;
   // El editor correcto es el del diálogo abierto. LinkedIn instancia varios
   // .ql-editor ocultos (cajas de comentario de otros posts): un querySelector
   // genérico pega la imagen en el lugar equivocado.

@@ -32,8 +32,18 @@ const PILARES = {
   4: 'Educación que forma', 5: 'Oficio y trayectoria',
 };
 
+const soloInforme = process.argv.includes('--informe');
 const previas = existsSync(mPath) ? JSON.parse(readFileSync(mPath, 'utf8')) : { registros: [] };
 const porSlug = new Map((previas.registros ?? []).map((r) => [r.slug, r]));
+
+const huerfanas = calendario.entradas.filter(
+  (e) => !piezas.piezas.some((x) => x.slug === e.slug),
+);
+if (huerfanas.length) {
+  console.error('calendario.json referencia piezas que no existen en piezas.json:');
+  for (const e of huerfanas) console.error(`  ✗ ${e.slug} (${e.fecha})`);
+  process.exit(1);
+}
 
 const registros = calendario.entradas.map((e) => {
   const p = piezas.piezas.find((x) => x.slug === e.slug);
@@ -56,12 +66,16 @@ const registros = calendario.entradas.map((e) => {
   };
 });
 
-writeFileSync(mPath, JSON.stringify({
-  $comment: 'Rellena impresiones/reacciones/... desde el panel de LinkedIn. ' +
-            'Lo que de verdad importa es "conversaciones": mensajes cualificados que nacieron de la pieza.',
-  actualizado: new Date().toISOString().slice(0, 10),
-  registros,
-}, null, 2) + '\n');
+// Con --informe no se toca metricas.json: solo se regenera el informe a partir
+// de lo que ya haya, para no pisar datos recién escritos a mano.
+if (!soloInforme) {
+  writeFileSync(mPath, JSON.stringify({
+    $comment: 'Rellena impresiones/reacciones/... desde el panel de LinkedIn. ' +
+              'Lo que de verdad importa es "conversaciones": mensajes cualificados que nacieron de la pieza.',
+    actualizado: new Date().toISOString().slice(0, 10),
+    registros,
+  }, null, 2) + '\n');
+}
 
 /* ── informe ── */
 
@@ -139,5 +153,9 @@ if (!conDatos.length) {
 }
 
 writeFileSync(P('social/parrilla/INFORME.md'), out.join('\n'));
-console.log(`metricas.json: ${registros.length} registros (${conDatos.length} con datos)`);
+if (soloInforme) {
+  console.log(`metricas.json intacto · ${conDatos.length} de ${registros.length} piezas con datos`);
+} else {
+  console.log(`metricas.json: ${registros.length} registros (${conDatos.length} con datos)`);
+}
 console.log('INFORME.md regenerado.');
