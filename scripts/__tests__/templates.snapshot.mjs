@@ -52,6 +52,10 @@ const INVARIANTES = [
   ['el isotipo va en la pieza', (h) => h.includes('class="mark"')],
   ['no quedan llaves sin resolver', (h) => !/>[^<]*\{[a-záéíóúñ]/i.test(h)],
   ['el lienzo lleva su clase de tono', (h, f) => h.includes(`sig--${f.tono}`)],
+  ['el carrusel trae portada con lockup completo', (h, f) =>
+    f.template !== 'carousel' || (h.includes('cover-lockup') && h.includes('cover-title'))],
+  ['el carrusel trae contraportada con CTA', (h, f) =>
+    f.template !== 'carousel' || (h.includes('back-lockup') && h.includes('back-handle'))],
 ];
 
 mkdirSync(SNAP, { recursive: true });
@@ -59,7 +63,7 @@ mkdirSync(SNAP, { recursive: true });
 let fallos = 0, nuevos = 0, ok = 0;
 
 for (const [nombre, fixture] of Object.entries(FIXTURES)) {
-  const html = shell(nombre, PLANTILLAS[fixture.template](fixture, { index: 3, total: 8 }));
+  const html = shell(nombre, PLANTILLAS[fixture.template](fixture));
 
   for (const [desc, fn] of INVARIANTES) {
     if (!fn(html, fixture)) {

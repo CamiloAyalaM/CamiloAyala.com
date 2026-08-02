@@ -1,9 +1,10 @@
 /**
  * Las seis plantillas — sistema "El plano".
  *
- * Cada pieza es una lámina: marcas de registro, cartela de título con código
- * de plano, un lomo con el kicker de canto, y un único ángulo de construcción
- * (84.7°, el de la apertura real del isotipo) como constante silenciosa.
+ * Cada pieza es una lámina: marcas de registro, cartela con firma e invitación
+ * a seguir, un lomo con el kicker de canto. Los carruseles llevan además una
+ * portada y una contraportada con jerarquía propia — lockup completo, no una
+ * lámina más — porque una tapa se ve distinta del contenido que presenta.
  *
  * Viven aparte de build-social.mjs para poder probarlas con datos fijos: un
  * cambio aquí que rompa un template sale como fallo de prueba y no como un
@@ -19,12 +20,25 @@ const P = (p) => resolve(ROOT, p);
 // Vectores oficiales de marca. No se recolorean ni se redibujan.
 const ISO_DARK = readFileSync(P('public/assets/img/CA-ISO-Black.svg'), 'utf8');
 const ISO_LIGHT = readFileSync(P('public/assets/img/CA-ISO-White.svg'), 'utf8');
+const LOGO_DARK = readFileSync(P('public/assets/img/CA-Logo-Black.svg'), 'utf8');
+const LOGO_LIGHT = readFileSync(P('public/assets/img/CA-Logo-White.svg'), 'utf8');
+
+// Ruta relativa desde social/parrilla/html/*.html hasta public/assets/img/.
+const IMG = (archivo) => `../../../public/assets/img/${archivo}`;
+
+const HANDLE = 'linkedin.com/in/camiloayalam';
 
 export const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 export const gold = (s) => esc(s).replace(/\{([^}]+)\}/g, '<em class="hl">$1</em>');
-const mark = (tono) => (tono === 'dark' ? ISO_LIGHT : ISO_DARK)
+
+const mark = (tono, cls = 'mark') => (tono === 'dark' ? ISO_LIGHT : ISO_DARK)
   .replace(/<\?xml[^>]*\?>\s*/, '')
-  .replace('<svg', '<svg class="mark" aria-label="Camilo Ayala"');
+  .replace('<svg', `<svg class="${cls}" aria-label="Camilo Ayala"`);
+
+/** El lockup completo (isotipo + logotipo) — solo para portada y contraportada. */
+const lockup = (tono, cls) => (tono === 'dark' ? LOGO_LIGHT : LOGO_DARK)
+  .replace(/<\?xml[^>]*\?>\s*/, '')
+  .replace('<svg', `<svg class="${cls}" aria-label="Camilo Ayala Monje"`);
 
 const PILARES = {
   1: 'Diseño que decide', 2: 'IA con criterio', 3: 'Dirección y liderazgo',
@@ -124,46 +138,50 @@ ${QA_SCRIPT}
 /** Las cuatro marcas de registro, comunes a toda lámina. */
 const REG = ['tl', 'tr', 'bl', 'br'].map((c) => `<div class="reg reg--${c}"></div>`).join('');
 
-/** El único ángulo del sistema: 84.7°, la apertura real del isotipo. */
-const ANGLE = `<div class="angle"></div><div class="angle-lbl">84.7°</div>`;
-
 const SPINE = (p) => `<div class="spine"><span class="spine-txt">${esc(p.kicker)}</span></div>`;
 
-/** El código de lámina: CA · pilar-plantilla · posición en la tanda. */
-function tblock(p, ctx) {
-  const codigo = `CA · ${String(p.pilar).padStart(2, '0')} · ${String(ctx.index).padStart(2, '0')}/${String(ctx.total).padStart(2, '0')}`;
+/** La cartela: firma + invitación a seguir. Vive en toda pieza que no sea
+ * portada o contraportada de carrusel — esas tienen su propio cierre. */
+function tblock(tono) {
   return `
   <div class="tblock-rule"></div>
   <div class="tblock">
-    <span class="tblock-code">${esc(codigo)}</span>
-    <span class="tblock-pilar">${esc(PILARES[p.pilar] ?? '')}</span>
-    ${mark(p.tono)}
+    <span class="tblock-name">Camilo Ayala Monje</span>
+    <span class="tblock-cta">Sígueme · ${esc(HANDLE)}</span>
+    ${mark(tono)}
   </div>`;
 }
 
-function lamina(p, kind, inner, ctx, suffix = '', extra = '') {
+function lamina(p, kind, inner, suffix = '', extra = '') {
   const conCaption = extra.includes('caption');
   return `<div class="sig sig--${kind} sig--${p.tono}${conCaption ? ' sig--has-caption' : ''}" data-slug="${p.slug}${suffix}">
   ${REG}
-  ${ANGLE}
   ${SPINE(p)}
   ${inner}
-  ${tblock(p, ctx)}
+  ${tblock(p.tono)}
 </div>`;
 }
 
-function tplPost(p, ctx) {
-  return lamina(p, 'post', `
-  <div class="field">
-    <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
-  </div>`, ctx);
+/** Fondo fotográfico opcional. p.foto es un nombre de archivo en public/assets/img/. */
+function fondoFoto(p) {
+  if (!p.foto) return '';
+  return `<div class="bg-photo" style="background-image:url('${IMG(p.foto)}')"></div>`;
 }
 
-function tplStat(p, ctx) {
+function tplPost(p) {
+  return lamina(p, 'post', `
+  ${fondoFoto(p)}
+  <div class="field">
+    <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
+  </div>`);
+}
+
+function tplStat(p) {
   const s = p.stat;
   const cifra = `${s.prefix ?? ''}${s.n}`;
   const escala = cifra.length >= 7 ? 'sm' : cifra.length >= 5 ? 'md' : 'lg';
   return lamina(p, 'stat', `
+  ${fondoFoto(p)}
   <div class="field">
     <div class="stat-row">
       <span class="stat-n stat-n--${escala}">${esc(cifra)}</span>
@@ -172,15 +190,16 @@ function tplStat(p, ctx) {
     </div>
     <div class="stat-l">${esc(s.label)}</div>
   </div>
-  <div class="caption">${esc(s.source)}</div>`, ctx, '', 'caption');
+  <div class="caption">${esc(s.source)}</div>`, '', 'caption');
 }
 
-function tplQuote(p, ctx) {
-  // El tamaño responde a la longitud real de la cita — una columna de 40ch
-  // a 52px desborda si la cita pasa de unos 90 caracteres.
+function tplQuote(p) {
+  // El tamaño responde a la longitud real de la cita — una columna a 52px
+  // desborda si la cita pasa de unos 90 caracteres.
   const len = p.quote.text.length;
   const talla = len > 140 ? ' h--sm' : len > 90 ? ' h--md' : '';
   return lamina(p, 'quote', `
+  ${fondoFoto(p)}
   <div class="field">
     <div class="note">
       <span class="note-dot">&rdquo;</span>
@@ -189,17 +208,18 @@ function tplQuote(p, ctx) {
         <div class="note-attr">Camilo Ayala Monje</div>
       </div>
     </div>
-  </div>`, ctx);
+  </div>`);
 }
 
-function tplStory(p, ctx) {
+function tplStory(p) {
   return lamina(p, 'story', `
+  ${fondoFoto(p)}
   <div class="field">
     <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
-  </div>`, ctx);
+  </div>`);
 }
 
-function tplBanner(p, ctx) {
+function tplBanner(p) {
   return `<div class="sig sig--banner sig--${p.tono}" data-slug="${p.slug}">
   ${REG}
   <div class="field">
@@ -210,34 +230,63 @@ function tplBanner(p, ctx) {
 </div>`;
 }
 
-/** El carrusel alterna tonos lámina a lámina: nunca dos oscuras seguidas. */
-function tplCarousel(p, ctx) {
+/**
+ * Portada de carrusel — jerarquía de tapa: lockup completo arriba, titular a
+ * escala de cartel abajo, foto de fondo opcional. Sin lomo ni cartela: una
+ * portada no es una lámina más.
+ */
+function tplCoverCarousel(p) {
+  return `<div class="sig sig--carousel sig--${p.tono}" data-slug="${p.slug}-00">
+  ${REG}
+  ${fondoFoto(p)}
+  ${lockup(p.tono, 'cover-lockup')}
+  <div class="cover">
+    <div class="cover-eyebrow">${esc(p.kicker)}</div>
+    <h1 class="cover-title">${gold(p.headline)}</h1>
+    <div class="cover-n">${p.slides.length} ideas · desliza para ver todas</div>
+  </div>
+</div>`;
+}
+
+/** Contraportada — el cierre invita a seguir, con el lockup completo. */
+function tplBackCarousel(p) {
+  return `<div class="sig sig--carousel sig--dark" data-slug="${p.slug}-99">
+  ${REG}
+  <div class="back">
+    ${lockup('dark', 'back-lockup')}
+    <div class="back-h">Sígueme para más ideas como esta.</div>
+    <p class="back-sub">Escribo sobre diseño, IA con criterio y dirección — con casos reales, no fórmulas.</p>
+    <span class="back-handle">${esc(HANDLE)}</span>
+  </div>
+</div>`;
+}
+
+/** El carrusel alterna tonos lámina a lámina: nunca dos oscuras seguidas.
+ * La barra de escala numera solo el contenido — portada y contraportada
+ * tienen su propio carácter y no compiten por un número de página. */
+function tplCarousel(p) {
   const alt = p.tono === 'dark' ? 'paper' : 'dark';
-  const total = p.slides.length + 1;
+  const total = p.slides.length;
 
-  const scale = (actual) => `<div class="scale">
-    ${Array.from({ length: total }, (_, i) =>
-      `<span class="scale-tick${i === actual ? ' scale-tick--on' : ''}"></span>`).join('')}
-    <span class="scale-n">${String(actual + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}</span>
+  const scale = (i) => `<div class="scale">
+    ${Array.from({ length: total }, (_, k) =>
+      `<span class="scale-tick${k === i ? ' scale-tick--on' : ''}"></span>`).join('')}
+    <span class="scale-n">${String(i + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}</span>
   </div>`;
-
-  const portada = lamina(p, 'carousel', `
-  <div class="field">
-    ${scale(0)}
-    <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
-  </div>`, { ...ctx, index: ctx.index }, '-00');
 
   const laminas = p.slides.map((s, i) => {
     const tono = i % 2 === 0 ? alt : p.tono;
     return lamina({ ...p, tono }, 'carousel', `
   <div class="field">
-    ${scale(i + 1)}
-    <h2 class="h" style="font-size:56px;margin:auto 0 0">${gold(s.t)}</h2>
-    <p class="lead" style="margin-top:24px">${esc(s.d)}</p>
-  </div>`, ctx, `-${s.n}`);
+    ${scale(i)}
+    <div style="margin:auto 0">
+      <h2 class="h" style="font-size:56px">${gold(s.t)}</h2>
+      <p class="lead" style="margin-top:24px">${esc(s.d)}</p>
+    </div>
+  </div>`, `-${s.n}`);
   });
 
-  return [portada, ...laminas].join('\n');
+  return [tplCoverCarousel(p), ...laminas, tplBackCarousel(p)].join('\n');
 }
 
 export const PLANTILLAS = { post: tplPost, stat: tplStat, quote: tplQuote, carousel: tplCarousel, story: tplStory, banner: tplBanner };

@@ -88,6 +88,9 @@ function validar(p) {
   if (['post', 'story', 'banner', 'carousel'].includes(p.template) && !p.headline) {
     errors.push(`[${id}] plantilla ${p.template} sin headline.`);
   }
+  if (p.foto && !existsSync(P(`public/assets/img/${p.foto}`))) {
+    errors.push(`[${id}] la foto "${p.foto}" no existe en public/assets/img/.`);
+  }
 
   const permitidas = baseAllowed();
 
@@ -216,15 +219,8 @@ mkdirSync(OUT, { recursive: true });
 // Salto de página para que el carrusel se imprima a PDF, una lámina por página.
 const PAGEBREAK = '.sig{page-break-after:always;break-after:page}@page{size:1080px 1350px;margin:0}';
 
-// El código de lámina (mejora del sistema visual) usa la posición real en la
-// tanda programada, no el orden en que se escribieron las piezas.
-const ordenCalendario = [...calendario.entradas].sort((a, b) => a.fecha.localeCompare(b.fecha));
-const totalTanda = ordenCalendario.length;
-
 for (const p of piezas.piezas) {
-  const posicion = ordenCalendario.findIndex((e) => e.slug === p.slug) + 1;
-  const ctx = { index: posicion || 1, total: totalTanda };
-  const html = shell(p.slug, PLANTILLAS[p.template](p, ctx), p.template === 'carousel' ? PAGEBREAK : '');
+  const html = shell(p.slug, PLANTILLAS[p.template](p), p.template === 'carousel' ? PAGEBREAK : '');
   writeFileSync(resolve(OUT, `${p.slug}.html`), html);
 }
 
@@ -236,7 +232,8 @@ writeFileSync(
       return {
         slug: p.slug, template: p.template, tono: p.tono, pilar: p.pilar,
         canvas: tokens.canvas[p.template],
-        paginas: p.template === 'carousel' ? p.slides.length + 1 : 1,
+        // Portada + láminas de contenido + contraportada.
+        paginas: p.template === 'carousel' ? p.slides.length + 2 : 1,
         fecha: cal.fecha, hora: cal.hora, via: cal.via,
       };
     }),

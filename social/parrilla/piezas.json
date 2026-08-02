@@ -54,49 +54,49 @@
       "template": "carousel",
       "tono": "paper",
       "kicker": "El método",
-      "headline": "Cómo diagnostico antes de {resolver}.",
+      "headline": "El diagnóstico detrás de un foro con {500} asistentes.",
       "proofs": [
-        "trayectoria"
+        "era-de-los-datos"
       ],
       "blog": true,
       "slides": [
         {
           "n": "01",
-          "t": "Nadie pide un diagnóstico.",
-          "d": "Piden una campaña, un rediseño, más matrícula. El encargo siempre llega ya resuelto."
+          "t": "El encargo: sitio web y campaña.",
+          "d": "La Escuela de Gobierno quería difundir un foro sobre gobernanza de datos y política pública. Pidieron diseño web y campaña digital."
         },
         {
           "n": "02",
-          "t": "Pregunto qué pasaría si no hacemos nada.",
-          "d": "Si nadie sabe responder, no hay problema todavía. Hay incomodidad."
+          "t": "Pregunté qué pasaba si solo hacíamos el foro.",
+          "d": "La respuesta: la sala se llenaría con la lista de invitados de siempre. Ahí apareció el problema real."
         },
         {
           "n": "03",
-          "t": "Busco la decisión, no el síntoma.",
-          "d": "«Baja el tráfico» no es un problema. «No sabemos a quién le estamos hablando» sí lo es."
+          "t": "El problema no era de diseño. Era de alcance.",
+          "d": "No se trataba de un mejor flyer. Se trataba de a quién no estábamos llegando: funcionarios y academia fuera de Bogotá."
         },
         {
           "n": "04",
-          "t": "Escucho a quien ejecuta, no solo a quien decide.",
-          "d": "El equipo que opera ya sabe dónde está la falla. Casi nunca se lo preguntan."
+          "t": "Escuché al equipo de registro, no solo al cliente.",
+          "d": "Por foros anteriores, ya sabían que la gente llegaba tarde por falta de información clara sobre el programa."
         },
         {
           "n": "05",
-          "t": "Escribo el problema en una frase.",
-          "d": "Si no cabe en una frase, no está entendido. Y sin entenderlo, cualquier solución es una apuesta."
+          "t": "Escribí el problema en una frase.",
+          "d": "«Un foro académico no está llegando a quien decide política pública fuera de la capital.» Con eso sí se podía diseñar."
         },
         {
           "n": "06",
-          "t": "La devuelvo y espero que me corrijan.",
-          "d": "El diagnóstico que nadie discute suele ser el que nadie leyó."
+          "t": "Me corrigieron dos veces antes de producir.",
+          "d": "La primera versión de la estrategia digital subestimaba cuánta gente iba a buscar el foro desde el celular."
         },
         {
           "n": "07",
-          "t": "Solo entonces empezamos.",
-          "d": "Entender toma más tiempo del que un comité quiere dar. Resolver el problema equivocado toma mucho más."
+          "t": "El resultado, con el problema ya claro.",
+          "d": "+10K usuarios únicos, +27K visitas, +500 asistentes — gente que el flyer original nunca iba a alcanzar."
         }
       ],
-      "caption": "Casi ningún encargo llega como un problema. Llega ya resuelto: una campaña, un rediseño, un embudo nuevo.\n\nLa parte cara del trabajo no es ejecutar esa solución. Es notar, a tiempo, que el problema real es otro.\n\nEste es el método que uso, en siete pasos. No tiene nada de sofisticado — lo difícil no es técnico, es aguantar la presión de seguir preguntando cuando ya deberías estar produciendo algo.\n\nEn la mayoría de las organizaciones que conozco, el diagnóstico no es una etapa: es lo primero que se recorta cuando hay afán.",
+      "caption": "Nadie me pidió un diagnóstico. Me pidieron un sitio web y una campaña para un foro de la Escuela de Gobierno sobre gobernanza de datos y política pública.\n\nAntes de diseñar nada hice una pregunta incómoda: ¿qué pasa si hacemos el foro sin campaña? La respuesta reveló el problema real — la sala se llenaría con la lista de invitados de siempre, no con quien decide política pública fuera de Bogotá.\n\nEse fue el diagnóstico. El sitio, la campaña y el video se diseñaron para resolver eso, no para verse bien.\n\nEl caso completo, paso a paso, en las láminas.",
       "hashtags": [
         "DesignThinking",
         "Estrategia",
@@ -107,7 +107,8 @@
       "slug": "el-equipo-que-tenia-razon",
       "pilar": 3,
       "template": "post",
-      "tono": "light",
+      "tono": "dark",
+      "foto": "camilo-photo.webp",
       "kicker": "Dirección",
       "headline": "El equipo tenía razón. Yo tenía el {cargo}.",
       "proofs": [],
@@ -160,6 +161,7 @@
       "pilar": 2,
       "template": "carousel",
       "tono": "dark",
+      "foto": "acapulco-chair.webp",
       "kicker": "IA con criterio",
       "headline": "Dónde la IA amplifica y dónde {estorba}.",
       "proofs": [

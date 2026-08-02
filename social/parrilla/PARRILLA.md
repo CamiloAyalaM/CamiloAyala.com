@@ -67,39 +67,39 @@ La respuesta corta es no. La completa es que sí les quita el equipo a los que n
 
 **slug:** `diagnosticar-antes-de-resolver` · **tono:** paper · **vía:** manual · **archivo:** `diagnosticar-antes-de-resolver.pdf`
 
-**Titular de la pieza:** Cómo diagnostico antes de **resolver**.
+**Titular de la pieza:** El diagnóstico detrás de un foro con **500** asistentes.
 
 **Láminas:**
 
-01. **Nadie pide un diagnóstico.** — Piden una campaña, un rediseño, más matrícula. El encargo siempre llega ya resuelto.
-02. **Pregunto qué pasaría si no hacemos nada.** — Si nadie sabe responder, no hay problema todavía. Hay incomodidad.
-03. **Busco la decisión, no el síntoma.** — «Baja el tráfico» no es un problema. «No sabemos a quién le estamos hablando» sí lo es.
-04. **Escucho a quien ejecuta, no solo a quien decide.** — El equipo que opera ya sabe dónde está la falla. Casi nunca se lo preguntan.
-05. **Escribo el problema en una frase.** — Si no cabe en una frase, no está entendido. Y sin entenderlo, cualquier solución es una apuesta.
-06. **La devuelvo y espero que me corrijan.** — El diagnóstico que nadie discute suele ser el que nadie leyó.
-07. **Solo entonces empezamos.** — Entender toma más tiempo del que un comité quiere dar. Resolver el problema equivocado toma mucho más.
+01. **El encargo: sitio web y campaña.** — La Escuela de Gobierno quería difundir un foro sobre gobernanza de datos y política pública. Pidieron diseño web y campaña digital.
+02. **Pregunté qué pasaba si solo hacíamos el foro.** — La respuesta: la sala se llenaría con la lista de invitados de siempre. Ahí apareció el problema real.
+03. **El problema no era de diseño. Era de alcance.** — No se trataba de un mejor flyer. Se trataba de a quién no estábamos llegando: funcionarios y academia fuera de Bogotá.
+04. **Escuché al equipo de registro, no solo al cliente.** — Por foros anteriores, ya sabían que la gente llegaba tarde por falta de información clara sobre el programa.
+05. **Escribí el problema en una frase.** — «Un foro académico no está llegando a quien decide política pública fuera de la capital.» Con eso sí se podía diseñar.
+06. **Me corrigieron dos veces antes de producir.** — La primera versión de la estrategia digital subestimaba cuánta gente iba a buscar el foro desde el celular.
+07. **El resultado, con el problema ya claro.** — +10K usuarios únicos, +27K visitas, +500 asistentes — gente que el flyer original nunca iba a alcanzar.
 
 **Caption:**
 
 ```
-Casi ningún encargo llega como un problema. Llega ya resuelto: una campaña, un rediseño, un embudo nuevo.
+Nadie me pidió un diagnóstico. Me pidieron un sitio web y una campaña para un foro de la Escuela de Gobierno sobre gobernanza de datos y política pública.
 
-La parte cara del trabajo no es ejecutar esa solución. Es notar, a tiempo, que el problema real es otro.
+Antes de diseñar nada hice una pregunta incómoda: ¿qué pasa si hacemos el foro sin campaña? La respuesta reveló el problema real — la sala se llenaría con la lista de invitados de siempre, no con quien decide política pública fuera de Bogotá.
 
-Este es el método que uso, en siete pasos. No tiene nada de sofisticado — lo difícil no es técnico, es aguantar la presión de seguir preguntando cuando ya deberías estar produciendo algo.
+Ese fue el diagnóstico. El sitio, la campaña y el video se diseñaron para resolver eso, no para verse bien.
 
-En la mayoría de las organizaciones que conozco, el diagnóstico no es una etapa: es lo primero que se recorta cuando hay afán.
+El caso completo, paso a paso, en las láminas.
 ```
 
 **Hashtags:** #DesignThinking #Estrategia #Consultoría
 
-**Respaldo:** `trayectoria`
+**Respaldo:** `era-de-los-datos`
 
 ---
 
 ## 2026-08-20 · post · Dirección y liderazgo
 
-**slug:** `el-equipo-que-tenia-razon` · **tono:** light · **vía:** bridge · **archivo:** `el-equipo-que-tenia-razon.png`
+**slug:** `el-equipo-que-tenia-razon` · **tono:** dark · **vía:** bridge · **archivo:** `el-equipo-que-tenia-razon.png`
 
 **Titular de la pieza:** El equipo tenía razón. Yo tenía el **cargo**.
 

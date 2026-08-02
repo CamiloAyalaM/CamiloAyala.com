@@ -104,6 +104,31 @@ node scripts/sync-sitio.mjs   # lo publicado alimenta el blog del sitio
 El campo que más pesa no es `impresiones`: es **`conversaciones`**, los mensajes
 cualificados que nacieron de la pieza.
 
+## El sistema visual
+
+Cada pieza lleva una cartela de firma — nombre e invitación a seguir — y un
+lomo con el kicker de canto. No lleva ningún código interno: la primera
+versión mostraba un ángulo geométrico del isotipo con su rótulo numérico, y
+Camilo señaló con razón que no comunicaba nada al lector. Se quitó. Regla de
+fondo (Apple, *Simplicity*): cada elemento tiene que ganarse su lugar.
+
+**Fotos.** Cualquier pieza puede llevar `"foto": "archivo.webp"` (un nombre
+en `public/assets/img/`) para usarla de fondo con un velo que oscurece hacia
+la base. `build-social.mjs` falla si el archivo no existe. **No sirve
+cualquier imagen del portafolio**: algunas son capturas de sitios con texto
+propio incrustado (`era-de-los-datos.webp` es un ejemplo real que se probó y
+se descartó) y ese texto choca con el titular superpuesto. Antes de asignar
+una foto, ábrela y confirma que es una imagen limpia — un objeto, un retrato,
+una textura — no una captura de pantalla.
+
+**Carruseles.** Llevan portada y contraportada con jerarquía propia, no una
+lámina más: lockup completo (no solo el isotipo), sin lomo ni cartela
+estándar. La portada presenta el tema; la contraportada es un CTA fijo —
+"Sígueme para más ideas como esta" + el handle — igual en todos los
+carruseles. Por eso `paginas` en el manifiesto es `slides.length + 2`, y la
+barra de escala numerada solo cuenta las láminas de contenido, no la tapa ni
+el cierre.
+
 ## Gotchas conocidas
 
 - Cerrar la emergente con `tabs_close_mcp` a veces rompe el grupo de pestañas.
