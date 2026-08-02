@@ -1,0 +1,240 @@
+{
+  "$comment": "QUÉ se publica. El CUÁNDO vive en calendario.json (mejora E2): reprogramar no debe invalidar el export. En headline y en las láminas, {palabra} marca el acento dorado.",
+  "meta": {
+    "tanda": "2026-T3-01",
+    "autor": "Camilo Ayala Monje"
+  },
+  "piezas": [
+    {
+      "slug": "llegue-desde-el-diseno",
+      "pilar": 1,
+      "template": "post",
+      "tono": "dark",
+      "kicker": "Diseño que decide",
+      "headline": "El brief que nadie {cuestiona} es el que falla.",
+      "proofs": [
+        "moneda-90",
+        "formacion"
+      ],
+      "blog": true,
+      "caption": "En 2013 me encargaron diseñar la moneda que conmemora los 90 años del Banco de la República.\n\nUn objeto redondo, dos caras, algo que cabe en la palma de una mano. El primer brief pedía «algo que represente la historia del Banco» — una frase que suena a instrucción y no dice nada: no dice qué historia, para quién, ni por qué eso tiene que resumirse en un objeto que va a circular en los bolsillos de gente que nunca leyó el brief.\n\nPasé más tiempo discutiendo esa frase que dibujando. Qué símbolo sobrevive reducido al tamaño de una moneda sin volverse ilegible. Qué elige una institución cuando tiene que resumir 90 años en algo que se sostiene entre dos dedos.\n\nEsa moneda sigue circulando. Y ahí aprendí algo que no tiene que ver con diseñar monedas: el trabajo real casi nunca es resolver el brief que llega. Es encontrar cuál de sus palabras todavía no significa nada.",
+      "hashtags": [
+        "DiseñoEstratégico",
+        "Liderazgo",
+        "TomaDeDecisiones"
+      ]
+    },
+    {
+      "slug": "quien-preguntaba-por-la-ia",
+      "pilar": 2,
+      "template": "stat",
+      "tono": "light",
+      "kicker": "IA con criterio",
+      "stat": {
+        "n": "770",
+        "prefix": "+",
+        "unit": "consultas",
+        "label": "a la investigación sobre co-creación entre diseñador y máquina",
+        "source": "Tesis de Magíster en Diseño, Universidad de los Andes. Ponencia en ECADE 2022 (IAFOR), Oporto."
+      },
+      "proofs": [
+        "diseno-generativo"
+      ],
+      "blog": false,
+      "caption": "Presenté esta investigación en Oporto, en ECADE 2022, y me sorprendió más quién preguntaba que cuántos.\n\nNo eran diseñadores. Eran directivos, y casi todos preguntaban lo mismo con palabras distintas: si esto les iba a quitar el equipo.\n\nLa respuesta corta es no. La completa es que sí les quita el equipo a los que no aprendan a trabajar con esto — y esa distinción es la parte de la respuesta que a nadie le gusta escuchar.",
+      "hashtags": [
+        "InteligenciaArtificial",
+        "Diseño",
+        "Investigación"
+      ]
+    },
+    {
+      "slug": "diagnosticar-antes-de-resolver",
+      "pilar": 1,
+      "template": "carousel",
+      "tono": "paper",
+      "kicker": "El método",
+      "headline": "El diagnóstico detrás de un foro con {500} asistentes.",
+      "proofs": [
+        "era-de-los-datos"
+      ],
+      "blog": true,
+      "slides": [
+        {
+          "n": "01",
+          "t": "El encargo: sitio web y campaña.",
+          "d": "La Escuela de Gobierno quería difundir un foro sobre gobernanza de datos y política pública. Pidieron diseño web y campaña digital."
+        },
+        {
+          "n": "02",
+          "t": "Pregunté qué pasaba si solo hacíamos el foro.",
+          "d": "La respuesta: la sala se llenaría con la lista de invitados de siempre. Ahí apareció el problema real."
+        },
+        {
+          "n": "03",
+          "t": "El problema no era de diseño. Era de alcance.",
+          "d": "No se trataba de un mejor flyer. Se trataba de a quién no estábamos llegando: funcionarios y academia fuera de Bogotá."
+        },
+        {
+          "n": "04",
+          "t": "Escuché al equipo de registro, no solo al cliente.",
+          "d": "Por foros anteriores, ya sabían que la gente llegaba tarde por falta de información clara sobre el programa."
+        },
+        {
+          "n": "05",
+          "t": "Escribí el problema en una frase.",
+          "d": "«Un foro académico no está llegando a quien decide política pública fuera de la capital.» Con eso sí se podía diseñar."
+        },
+        {
+          "n": "06",
+          "t": "Me corrigieron dos veces antes de producir.",
+          "d": "La primera versión de la estrategia digital subestimaba cuánta gente iba a buscar el foro desde el celular."
+        },
+        {
+          "n": "07",
+          "t": "El resultado, con el problema ya claro.",
+          "d": "+10K usuarios únicos, +27K visitas, +500 asistentes — gente que el flyer original nunca iba a alcanzar."
+        }
+      ],
+      "caption": "Nadie me pidió un diagnóstico. Me pidieron un sitio web y una campaña para un foro de la Escuela de Gobierno sobre gobernanza de datos y política pública.\n\nAntes de diseñar nada hice una pregunta incómoda: ¿qué pasa si hacemos el foro sin campaña? La respuesta reveló el problema real — la sala se llenaría con la lista de invitados de siempre, no con quien decide política pública fuera de Bogotá.\n\nEse fue el diagnóstico. El sitio, la campaña y el video se diseñaron para resolver eso, no para verse bien.\n\nEl caso completo, paso a paso, en las láminas.",
+      "hashtags": [
+        "DesignThinking",
+        "Estrategia",
+        "Consultoría"
+      ]
+    },
+    {
+      "slug": "el-equipo-que-tenia-razon",
+      "pilar": 3,
+      "template": "post",
+      "tono": "dark",
+      "foto": "camilo-photo.webp",
+      "kicker": "Dirección",
+      "headline": "El equipo tenía razón. Yo tenía el {cargo}.",
+      "proofs": [],
+      "blog": true,
+      "caption": "El equipo tenía razón. Yo tenía el cargo.\n\nHabíamos discutido un plan durante tres reuniones. Ellos decían que el cronograma no alcanzaba, y no en abstracto: con números, con nombres de quién iba a tener que quedarse hasta tarde. Yo ya había presentado esa fecha hacia arriba, y devolverme tenía un costo que no quería pagar. Insistí.\n\nSalió mal, y salió mal exactamente por donde ellos habían dicho que iba a salir mal.\n\nLos había escuchado las tres veces. El problema no era ese. El problema era que corregir en público costaba más, en mi cabeza, que fallar en privado.\n\nDesde entonces hago una cosa distinta: cuando alguien insiste por tercera vez en lo mismo, paro la reunión y pregunto qué está viendo que yo no veo — en voz alta, delante de todos, aunque eso signifique deshacer algo que ya presenté como decidido.",
+      "hashtags": [
+        "Liderazgo",
+        "Equipos",
+        "Gerencia"
+      ]
+    },
+    {
+      "slug": "tocar-y-decidir",
+      "pilar": 5,
+      "template": "quote",
+      "tono": "dark",
+      "kicker": "Oficio",
+      "quote": {
+        "text": "Empecé diseñando cosas que se podían tocar y terminé diseñando algo menos visible pero más decisivo: la forma en que las organizaciones piensan, comunican y deciden.",
+        "hl": "más decisivo"
+      },
+      "proofs": [],
+      "blog": false,
+      "caption": "Lo escribí para mi sitio, pero es la frase que mejor resume estos años.\n\nNo describe un ascenso. Describe un cambio de material: de lo que se toca a lo que se decide.\n\nEl oficio no cambió tanto como parece — sigue siendo entender antes de resolver, seguir iterando, aceptar que la primera versión está mal. Solo que el objeto ahora es una conversación.",
+      "hashtags": [
+        "Diseño",
+        "Trayectoria"
+      ]
+    },
+    {
+      "slug": "ensenar-ia-a-directivos",
+      "pilar": 4,
+      "template": "post",
+      "tono": "paper",
+      "kicker": "Educación que forma",
+      "headline": "A un diseñador le enseñas la herramienta. A un directivo le enseñas a {decidir}.",
+      "proofs": [
+        "eseit"
+      ],
+      "blog": true,
+      "caption": "A un diseñador le enseñas la herramienta. A un directivo le enseñas a decidir.\n\nLlevo años enseñando IA — primero a diseñadores, ahora en posgrados de gerencia comercial y de marketing e inteligencia artificial. El temario se parece. La clase no.\n\nA un diseñador le explico qué hace la herramienta, dónde se rompe, cómo se combina con lo que ya sabe. Es una clase de oficio.\n\nA un directivo la herramienta casi no le interesa, y tiene razón: en su silla nunca va a escribir el prompt. Lo que necesita es otra cosa — qué preguntar cuando su equipo le presenta un piloto, y qué queda de su criterio cuando la máquina ya redacta, resume y propone por él.\n\nEsa segunda pregunta la hacen casi siempre en el receso, nunca en clase. Como si responderla en público fuera admitir que todavía no la tienen resuelta.",
+      "hashtags": [
+        "InteligenciaArtificial",
+        "EducaciónEjecutiva",
+        "Docencia"
+      ]
+    },
+    {
+      "slug": "donde-la-ia-estorba",
+      "pilar": 2,
+      "template": "carousel",
+      "tono": "dark",
+      "foto": "acapulco-chair.webp",
+      "kicker": "IA con criterio",
+      "headline": "Dónde la IA amplifica y dónde {estorba}.",
+      "proofs": [
+        "diseno-generativo"
+      ],
+      "blog": true,
+      "slides": [
+        {
+          "n": "01",
+          "t": "Amplifica: explorar.",
+          "d": "Producir cuarenta variantes en diez minutos y quedarte con la que no se te habría ocurrido."
+        },
+        {
+          "n": "02",
+          "t": "Estorba: converger.",
+          "d": "Si le pides que elija, te devuelve el promedio. Y el promedio nunca posiciona a nadie."
+        },
+        {
+          "n": "03",
+          "t": "Amplifica: entender un corpus.",
+          "d": "Leer trescientas respuestas abiertas y encontrar los patrones que el equipo intuía sin poder probar."
+        },
+        {
+          "n": "04",
+          "t": "Estorba: entender a una persona.",
+          "d": "En MODULARIO los vendedores corrigieron un diseño que en papel era impecable. Eso no sale de un modelo."
+        },
+        {
+          "n": "05",
+          "t": "Amplifica: la primera versión.",
+          "d": "El folio en blanco cuesta caro. Empezar por un borrador malo es más rápido que empezar por nada."
+        },
+        {
+          "n": "06",
+          "t": "Estorba: la versión final.",
+          "d": "Lo que se publica lleva tu nombre. Si no puedes defender cada frase, no está terminado."
+        },
+        {
+          "n": "07",
+          "t": "El costo de equivocarse.",
+          "d": "Ahí está la única pregunta que importa: cuánto cuesta si esta variante está mal, y quién lo paga."
+        }
+      ],
+      "caption": "La discusión sobre IA se volvió binaria y por eso no sirve para nada: o reemplaza todo, o es humo.\n\nDespués de investigarla, enseñarla y usarla en proyectos reales, lo que tengo no es una postura. Es un criterio de reparto entre dónde amplifica y dónde estorba — con los casos concretos donde he visto cada cosa, ninguno hipotético.\n\nEl patrón es simple, y por eso casi nadie lo aplica: sirve donde el costo de una mala opción es bajo. Estorba donde alguien tiene que responder por la decisión.",
+      "hashtags": [
+        "InteligenciaArtificial",
+        "Estrategia",
+        "Criterio"
+      ]
+    },
+    {
+      "slug": "durero-115-mil",
+      "pilar": 1,
+      "template": "stat",
+      "tono": "light",
+      "kicker": "Prueba",
+      "stat": {
+        "n": "115.000",
+        "prefix": "",
+        "unit": "visitantes",
+        "label": "a una exposición de grabado del siglo XVI",
+        "source": "Durero 1496–1522, Banco de la República. Concepto, diseño UX/UI y estrategia de divulgación: micrositio y app web en alta resolución."
+      },
+      "proofs": [
+        "durero"
+      ],
+      "blog": true,
+      "caption": "Grabado alemán del siglo XVI. Sobre el papel, la exposición menos taquillera que nos podían encargar.\n\nLa respuesta obvia era bajar el nivel: explicarlo todo, poner el dato curioso, asumir que nadie iba a mirar de cerca un grabado de hace cinco siglos.\n\nHicimos lo contrario. Apostamos a que la obra aguanta el examen de cerca, y construimos un micrositio y una app para acercarse hasta la línea del buril. No hubo que hacer accesible a Durero. Hubo que quitar lo que estorbaba entre él y la gente que sí quería mirar.\n\n115.000 personas miraron de cerca ese año. La exposición «difícil» fue la que más gente cruzó la puerta a ver.",
+      "hashtags": [
+        "Cultura",
+        "ExperienciaDeUsuario",
+        "Divulgación"
+      ]
+    }
+  ]
+}

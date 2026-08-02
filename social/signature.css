@@ -1,0 +1,281 @@
+/* ============================================================
+   REGISTRO VISUAL — "El plano"
+   ------------------------------------------------------------
+   Camilo es diseñador antes que estratega: tesis de maestría en diseño
+   paramétrico, moneda del Banco de la República, museografía de exposiciones.
+   Su isotipo no es un logo cualquiera — es geometría de compás y regla: un
+   anillo con dos cortes radiales y un triángulo entallado.
+
+   Regla de Apple aplicada aquí (Simplicity, no minimalismo): cada elemento
+   tiene que ganarse su lugar. Un ángulo medido con su rótulo numérico no lo
+   ganaba — comunicaba un dato interno, no algo que el lector percibiera. Se
+   quitó. Lo que queda son las marcas de registro (dan encuadre de lámina,
+   perceptible) y la cartela, que ahora invita a algo en vez de mostrar un
+   código.
+
+   Cero glow radial, cero número-hero centrado, cero comilla gigante.
+   Esos tres son el default de cualquier pieza social genérica.
+   ============================================================ */
+
+@import url('../tokens/build/tokens.css');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+
+.sig {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--sans);
+  isolation: isolate;
+}
+.sig--post, .sig--stat, .sig--quote { width: 1080px; height: 1080px; }
+.sig--carousel { width: 1080px; height: 1350px; }
+.sig--story    { width: 1080px; height: 1920px; }
+.sig--banner   { width: 1584px; height: 396px; }
+
+/* Tonos. Nunca dos oscuros seguidos — el ritmo lo impone la parrilla. */
+.sig--light { background: var(--bg);   --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); }
+.sig--paper { background: var(--bg2);  --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); }
+.sig--dark  { background: var(--dark); --ink: var(--don); --ink2: rgba(245,245,247,.72); --dim: rgba(245,245,247,.55); --acc: var(--goldt); }
+
+/* ============================================================
+   LA LÁMINA — marcas de registro, cartela, línea de construcción
+   ============================================================ */
+
+/* Marcas de registro: el gesto de una imprenta o un plano, no un adorno.
+   Cuatro L en las esquinas, dentro del margen. */
+.reg { position: absolute; width: 22px; height: 22px; opacity: .5; }
+.reg::before, .reg::after { content: ''; position: absolute; background: var(--acc); }
+.reg::before { width: 100%; height: 1px; }
+.reg::after  { width: 1px; height: 100%; }
+.reg--tl { top: 40px; left: 40px; }
+.reg--tr { top: 40px; right: 40px; }
+.reg--bl { bottom: 40px; left: 40px; }
+.reg--br { bottom: 40px; right: 40px; }
+.reg--tl::before, .reg--tl::after { top: 0; left: 0; }
+.reg--tr::before { top: 0; right: 0; }
+.reg--tr::after  { top: 0; right: 0; }
+.reg--bl::before { bottom: 0; left: 0; }
+.reg--bl::after  { bottom: 0; left: 0; }
+.reg--br::before { bottom: 0; right: 0; }
+.reg--br::after  { bottom: 0; right: 0; }
+
+/* El kicker vive de canto, como el lomo de un plano encuadernado. */
+.spine {
+  position: absolute;
+  left: 40px; top: 96px; bottom: 156px;
+  display: flex; align-items: flex-end;
+}
+.spine-txt {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--acc);
+  white-space: nowrap;
+}
+
+/* El campo de contenido: lo que antes flotaba centrado ahora responde
+   al margen que dejan el lomo y la cartela. */
+.field {
+  position: absolute;
+  left: 92px; right: 64px; top: 64px; bottom: 112px;
+  display: flex; flex-direction: column;
+}
+.sig--has-caption .field { bottom: 210px; }
+.sig--banner .field { left: 88px; right: 220px; top: 0; bottom: 0; justify-content: center; }
+.sig--story .field { bottom: 176px; }
+
+/* La cartela: firma + invitación a seguir, un solo objeto — no un logo
+   perdido en una esquina y un código que solo el sistema entiende. Todo lo
+   que decía "CA · 01 · 03/08" no le comunicaba nada al lector; una firma con
+   nombre y una invitación a seguir sí ganan su lugar. */
+.tblock-rule {
+  position: absolute; left: 64px; right: 64px; bottom: 96px;
+  height: 1px; background: var(--acc); opacity: .3;
+}
+.tblock {
+  position: absolute; left: 64px; right: 64px; bottom: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+}
+.tblock-name {
+  font-size: 15px; font-weight: 600; letter-spacing: -.005em;
+  color: var(--ink2); white-space: nowrap;
+}
+.tblock-cta {
+  font-size: 14px; font-weight: 600; letter-spacing: .01em;
+  color: var(--acc); text-align: right; white-space: nowrap;
+}
+.tblock .mark { width: 30px; height: auto; flex: none; opacity: .9; }
+
+/* La cita/nota de pie: como un pie de figura de catálogo de museo —
+   coherente con su trabajo real en museografía. */
+.caption {
+  position: absolute; left: 64px; right: 64px; bottom: 108px;
+  font-size: 15px; line-height: 1.45; color: var(--dim); max-width: 56ch;
+}
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+
+.h {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -.028em;
+  line-height: 1.05;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.sig--post .h,
+.sig--carousel .h { font-size: 72px; }
+/* max-width en "em": escala con el tamaño real del texto, a diferencia de
+   "ch" — que se resuelve contra la fuente del propio .note-body (16px), no
+   contra la del texto que contiene, y por eso partía la cita en una escalera
+   de líneas de una sola palabra. */
+.sig--quote .h    { font-size: 52px; line-height: 1.22; letter-spacing: -.015em; max-width: 13.5em; }
+.sig--quote .h--md { font-size: 42px; line-height: 1.28; max-width: 14.5em; }
+.sig--quote .h--sm { font-size: 34px; line-height: 1.34; max-width: 16em; }
+.sig--story .h    { font-size: 88px; }
+.sig--banner .h   { font-size: 44px; line-height: 1.12; }
+
+/* El acento: subrayado de precisión, no un bloque de color ni un glow.
+   Se lee como una marca de énfasis de plano, no como un botón. */
+.hl {
+  color: var(--acc);
+  font-style: normal;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .14em;
+}
+
+.lead {
+  font-size: 26px; line-height: 1.5; color: var(--ink2); max-width: 30ch;
+}
+
+/* ── El dato: renglón de cédula técnica, no número-hero centrado ── */
+.stat-row {
+  display: flex; align-items: baseline; gap: 18px; margin-top: auto;
+}
+.stat-n {
+  font-family: var(--display); font-weight: 700; line-height: .9;
+  letter-spacing: -.03em; color: var(--ink); white-space: nowrap;
+}
+.stat-n--lg { font-size: 152px; }
+.stat-n--md { font-size: 124px; }
+.stat-n--sm { font-size: 100px; }
+.stat-leader {
+  flex: 1; height: 1px; background: var(--dim); opacity: .4;
+  margin-bottom: .38em; min-width: 40px;
+  background-image: linear-gradient(to right, currentColor 0 6px, transparent 6px 12px);
+  background-size: 12px 1px; background-repeat: repeat-x; background-color: transparent;
+  border-top: 1px solid var(--dim); opacity: .5;
+}
+.stat-u {
+  font-size: 30px; font-weight: 600; letter-spacing: -.01em;
+  color: var(--acc); margin-bottom: .1em; white-space: nowrap;
+}
+.stat-l { font-size: 24px; line-height: 1.45; color: var(--ink2); margin-top: 20px; max-width: 34ch; }
+
+/* ── Cita: anotación marginal, no comilla gigante decorativa ── */
+.note {
+  display: flex; align-items: flex-start; gap: 18px; margin-top: auto;
+}
+.note-dot {
+  width: 26px; height: 26px; flex: none; margin-top: .3em;
+  border: 1.5px solid var(--acc); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--acc);
+}
+.note-body { max-width: 100%; }
+.note-attr { margin-top: 24px; font-size: 16px; color: var(--dim); }
+
+/* ── Carrusel: barra de escala, no un contador de página plano ── */
+.scale {
+  position: absolute; left: 92px; top: 64px;
+  display: flex; align-items: center; gap: 6px;
+}
+.scale-tick { width: 5px; height: 14px; background: var(--dim); opacity: .3; }
+.scale-tick--on { background: var(--acc); opacity: 1; height: 20px; }
+.scale-n {
+  margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   FOTOGRAFÍA — "quizás también uso de imágenes"
+   ------------------------------------------------------------
+   El velo oscurece de abajo hacia arriba: la firma y el texto que se
+   apoyan en la base necesitan más contraste que la zona alta, donde
+   la foto puede respirar sin nada encima.
+   ============================================================ */
+.bg-photo {
+  position: absolute; inset: 0; z-index: -1;
+  background-size: cover; background-position: center;
+}
+.bg-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.50) 42%, rgba(10,10,10,.92) 100%);
+}
+
+/* ============================================================
+   PORTADA DE CARRUSEL — jerarquía de tapa, no una lámina más
+   ------------------------------------------------------------
+   Lockup completo (no el isotipo pequeño), titular a escala de cartel,
+   sin lomo ni cartela estándar: una portada se ve distinta del contenido
+   que presenta, igual que la tapa de un libro no es una página más.
+   ============================================================ */
+.cover-lockup { position: absolute; left: 64px; top: 56px; height: 32px; width: auto; }
+.cover {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 64px 72px;
+}
+.cover-eyebrow {
+  font-size: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--acc); margin-bottom: 22px;
+}
+.cover-title {
+  font-family: var(--display); font-weight: 700; font-size: 82px; line-height: 1.03;
+  letter-spacing: -.03em; color: var(--ink); max-width: 10.5em; text-wrap: balance;
+}
+.cover-n {
+  margin-top: 26px; font-size: 17px; font-weight: 600; color: var(--ink2);
+}
+
+/* ============================================================
+   CONTRAPORTADA — el cierre invita a algo, no termina en silencio
+   ============================================================ */
+.back-lockup { height: 44px; width: auto; margin-bottom: 44px; }
+.back {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: 0 88px;
+}
+.back-h {
+  font-family: var(--display); font-weight: 700; font-size: 54px; line-height: 1.14;
+  letter-spacing: -.02em; color: var(--ink); max-width: 11em;
+}
+.back-sub {
+  margin-top: 22px; font-size: 21px; line-height: 1.55; color: var(--ink2); max-width: 28ch;
+}
+.back-handle {
+  margin-top: 40px; display: inline-flex; align-items: baseline; gap: 10px;
+  font-size: 20px; font-weight: 600; color: var(--acc);
+}
+.back-handle::after { content: '→'; font-weight: 600; }
+
+/* ============================================================
+   CTA de cierre en post/story/stat/quote — vive en la cartela.
+   ============================================================ */
+.tblock-cta { text-decoration: none; }
+
+/* ============================================================
+   RESPONSIVE — n/a (piezas de tamaño fijo para exportación)
+   ============================================================ */

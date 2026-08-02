@@ -7,9 +7,12 @@ interface Props {
   tags: string[];
   reactions: number;
   featured?: boolean;
+  /** Enlace a la publicación concreta. Sin él, cae al perfil. */
+  url?: string;
 }
 
-const { id, title, excerpt, date, tags, reactions, featured } = Astro.props;
+const PERFIL = 'https://www.linkedin.com/in/camiloayalam/';
+const { id, title, excerpt, date, tags, reactions, featured, url } = Astro.props;
 
 const formattedDate = date.toLocaleDateString('es-ES', {
   year: 'numeric',
@@ -28,7 +31,7 @@ if (daysAgo < 7) {
 }
 ---
 
-<a href="https://linkedin.com/in/camiloayalam" target="_blank" rel="noopener" class="li-card rv">
+<a href={url ?? PERFIL} target="_blank" rel="noopener" class="li-card rv">
   <div class="li-meta">
     <div class="li-av"><img src="/assets/img/camilo-photo.webp" alt="Camilo Ayala" /></div>
     <div>

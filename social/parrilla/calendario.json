@@ -1,0 +1,59 @@
+{
+  "$comment": "CUÁNDO se publica. Separado de piezas.json (mejora E2) para que reprogramar no invalide ningún export. verify-scheduled.mjs compara este archivo contra lo que LinkedIn tiene realmente programado.",
+  "meta": {
+    "tanda": "2026-T3-01",
+    "zona": "America/Bogota",
+    "hora": "07:30",
+    "nota": "7:30 a.m. COT es la franja de mayor lectura de decisores en Colombia. Los carruseles se suben a mano: la API de LinkedIn no publica documentos en perfiles personales."
+  },
+  "entradas": [
+    {
+      "slug": "llegue-desde-el-diseno",
+      "fecha": "2026-08-11",
+      "hora": "07:30",
+      "via": "bridge"
+    },
+    {
+      "slug": "quien-preguntaba-por-la-ia",
+      "fecha": "2026-08-13",
+      "hora": "07:30",
+      "via": "bridge"
+    },
+    {
+      "slug": "diagnosticar-antes-de-resolver",
+      "fecha": "2026-08-18",
+      "hora": "07:30",
+      "via": "manual"
+    },
+    {
+      "slug": "el-equipo-que-tenia-razon",
+      "fecha": "2026-08-20",
+      "hora": "07:30",
+      "via": "bridge"
+    },
+    {
+      "slug": "tocar-y-decidir",
+      "fecha": "2026-08-24",
+      "hora": "07:30",
+      "via": "bridge"
+    },
+    {
+      "slug": "ensenar-ia-a-directivos",
+      "fecha": "2026-08-26",
+      "hora": "07:30",
+      "via": "bridge"
+    },
+    {
+      "slug": "donde-la-ia-estorba",
+      "fecha": "2026-08-27",
+      "hora": "07:30",
+      "via": "manual"
+    },
+    {
+      "slug": "durero-115-mil",
+      "fecha": "2026-09-01",
+      "hora": "07:30",
+      "via": "bridge"
+    }
+  ]
+}
