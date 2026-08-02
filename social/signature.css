@@ -1,0 +1,268 @@
+/* ============================================================
+   REGISTRO VISUAL — piezas sociales de Camilo Ayala
+   ------------------------------------------------------------
+   Estructura de capas heredada de LogiMiles:
+     fondo con glow -> vidrio -> tipografía -> píldora
+   Regla: cero sombra dura, todo por luz.
+
+   El recurso gráfico propio es EL CORTE: la interrupción del trazo
+   que el monograma repite en el arco de la C, en la entalladura de
+   la A y en cada letra del logotipo de plantilla. De ahí salen
+   .cut-rule, .cut-ring y .cut-frame. No se importa nada ajeno.
+   ============================================================ */
+
+@import url('../tokens/build/tokens.css');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: #fff; }
+
+/* ── Lienzos fijos ───────────────────────────────────────── */
+.sig {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--sans);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+.sig--post,
+.sig--stat,
+.sig--quote    { width: 1080px; height: 1080px; padding: 88px; }
+.sig--carousel { width: 1080px; height: 1350px; padding: 88px; }
+.sig--story    { width: 1080px; height: 1920px; padding: 100px 88px 160px; }
+.sig--banner   { width: 1584px; height: 396px;  padding: 56px 72px; }
+
+/* ── Tonos. Nunca dos oscuros seguidos: el ritmo lo impone
+      la parrilla, no la plantilla. ─────────────────────────── */
+.sig--light { background: var(--bg);   --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); --mark: var(--dark); }
+.sig--paper { background: var(--bg2);  --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); --mark: var(--dark); }
+.sig--dark  { background: var(--dark); --ink: var(--don); --ink2: rgba(245,245,247,.72); --dim: rgba(245,245,247,.55); --acc: var(--goldt); --mark: #fff; }
+
+/* ── Glow de marca. Luz, no sombra. ──────────────────────── */
+.sig::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  width: 120%;
+  aspect-ratio: 1;
+  top: -45%;
+  right: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold25) 0%, transparent 62%);
+  pointer-events: none;
+}
+.sig--dark::before { background: radial-gradient(circle, rgba(201,161,74,.30) 0%, transparent 62%); }
+
+/* ── Vidrio esmerilado ───────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, .62);
+  backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: var(--r-card);
+  padding: 40px 44px;
+}
+.sig--dark .glass {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .10);
+}
+
+/* ============================================================
+   EL CORTE — recurso gráfico derivado del monograma
+   ============================================================ */
+
+/* Filete que se rompe. La apertura vive donde el anillo abre: a 1/6. */
+.cut-rule {
+  height: 2px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    var(--acc) 0 14%,
+    transparent 14% 20%,
+    var(--acc) 20% 100%
+  );
+  opacity: .9;
+}
+.cut-rule--short { width: 132px; }
+
+/* Arco con apertura: el mismo gesto del isotipo, a escala decorativa.
+   84.7 grados de apertura a la derecha, como en la marca. */
+.cut-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--acc);
+  opacity: .22;
+  -webkit-mask-image: conic-gradient(from -42.35deg, transparent 0 84.7deg, #000 84.7deg 360deg);
+          mask-image: conic-gradient(from -42.35deg, transparent 0 84.7deg, #000 84.7deg 360deg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Marco de trazo interrumpido para encuadrar un dato. */
+.cut-frame {
+  position: relative;
+  padding: 34px 38px;
+}
+.cut-frame::before,
+.cut-frame::after {
+  content: '';
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--acc);
+  opacity: .55;
+}
+.cut-frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.cut-frame::after  { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* ============================================================
+   TIPOGRAFÍA
+   ============================================================ */
+
+/* Etiqueta de sección: filete dorado corto + texto en versalitas.
+   Es su firma en el sitio (.s-tag), aquí en formato pieza. */
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.tag::before {
+  content: '';
+  width: 44px;
+  height: 2px;
+  background: currentColor;
+  flex: none;
+}
+
+.h {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -.028em;
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.sig--post .h,
+.sig--carousel .h { font-size: 76px; }
+.sig--quote .h    { font-size: 64px; line-height: 1.18; letter-spacing: -.02em; }
+.sig--story .h    { font-size: 92px; }
+.sig--banner .h   { font-size: 46px; line-height: 1.14; }
+
+/* EL ACENTO: la palabra en dorado dentro del titular.
+   Equivalente de .sig__hl, pero tipográfico — sin bloque de color,
+   así el contraste no depende de la luminosidad del fondo. */
+.hl {
+  color: var(--acc);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.lead {
+  font-size: 30px;
+  line-height: 1.5;
+  color: var(--ink2);
+  max-width: 24ch;
+}
+.sig--banner .lead { font-size: 20px; max-width: 44ch; }
+
+.foot {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.src {
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--dim);
+  max-width: 46ch;
+}
+
+/* ── El dato ─────────────────────────────────────────────── */
+.stat-n {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 232px;
+  line-height: .88;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.stat-n .unit {
+  font-size: .34em;
+  color: var(--acc);
+  letter-spacing: -.02em;
+  margin-left: .06em;
+}
+.stat-l {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--ink2);
+  margin-top: 22px;
+  max-width: 26ch;
+}
+
+/* ── Cita ────────────────────────────────────────────────── */
+.quote-mark {
+  font-family: var(--display);
+  font-size: 180px;
+  font-weight: 700;
+  line-height: .6;
+  color: var(--acc);
+  opacity: .30;
+  height: 96px;
+}
+
+/* ── Píldora ─────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: var(--r-chip);
+  background: var(--acc);
+  color: var(--bg);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.sig--dark .pill { color: var(--dark); }
+
+/* ── Marca de esquina ────────────────────────────────────── */
+.mark {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  opacity: .92;
+}
+.sig--banner .mark { width: 60px; height: 60px; }
+
+/* ── Retrato ─────────────────────────────────────────────── */
+.portrait {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center 14%;
+}
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.82) 68%);
+}
+
+/* ── Carrusel: numeración de lámina ──────────────────────── */
+.slide-n {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}

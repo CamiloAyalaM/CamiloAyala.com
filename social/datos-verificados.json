@@ -1,0 +1,150 @@
+{
+  "$comment": "Banco de hechos citables. Regla dura heredada de LogiMiles: nunca una métrica o cita inventada. build-social.mjs FALLA si un caption contiene una cifra que no esté aquí. Fuente: src/data/portfolio.ts, src/components/sections/AboutSection.astro y public/llms.txt.",
+  "meta": {
+    "fuente": "src/data/portfolio.ts",
+    "actualizado": "2026-08-02",
+    "regla": "Si un dato no está en este archivo, no se publica. Añadir aquí exige una fuente comprobable."
+  },
+
+  "hechos": [
+    {
+      "id": "marriott-portal",
+      "titular": "Portal to Paradise — Marriott Caribbean & Mexico Resorts",
+      "año": "2018",
+      "rol": "Producción de comercial, social media advertising para USA, app en AR nativa para iOS",
+      "cifras": ["4.1M", "221K", "2.5K"],
+      "texto": "4.1M impresiones · 221K earned media · 2.5K descargas de la app",
+      "confianza": "alta"
+    },
+    {
+      "id": "gabo",
+      "titular": "Celebrando a Gabo — Banco de la República",
+      "año": "2014",
+      "rol": "Museografía Sala Obregón BLAA, comunicación digital, estrategia de divulgación",
+      "cifras": ["37.5K", "218", "29"],
+      "texto": "37.5K visitantes web · 218 menciones · 29 ciudades · alianza EFE y El Espectador",
+      "confianza": "alta"
+    },
+    {
+      "id": "diseno-generativo",
+      "titular": "Investigación en diseño generativo — Magíster en Diseño, Uniandes",
+      "año": "2021-2022",
+      "rol": "Tesis, paper y ponencia sobre co-creación humano–máquina",
+      "cifras": ["770", "250"],
+      "texto": "+770 consultas · +250 descargas · ponencia en ECADE 2022 (IAFOR), Oporto",
+      "confianza": "alta"
+    },
+    {
+      "id": "era-de-los-datos",
+      "titular": "Gobernar en la Era de los Datos — Escuela de Gobierno, Uniandes",
+      "año": "2018",
+      "rol": "Diseño web, campaña digital e impresa, estrategia de comunicación",
+      "cifras": ["10K", "27K", "500"],
+      "texto": "+10K usuarios únicos · +27K visitas · +500 asistentes",
+      "confianza": "alta"
+    },
+    {
+      "id": "modulario",
+      "titular": "MODULARIO — IPES Bogotá y Uniandes",
+      "año": "2022",
+      "rol": "Investigación participativa, diseño de sistema, iteración con usuarios",
+      "cifras": ["2", "2023", "978-958-798-711-9"],
+      "texto": "2 talleres participativos · Pabellón ArqDis 2023 · publicado en Ediciones Uniandes, ISBN 978-958-798-711-9",
+      "confianza": "alta"
+    },
+    {
+      "id": "durero",
+      "titular": "Exposición Durero 1496–1522 — Banco de la República",
+      "año": "2014",
+      "rol": "Concepto, diseño UX/UI, estrategia de divulgación",
+      "cifras": ["115.000", "115K"],
+      "texto": "115.000 visitantes · micrositio y app web en alta resolución",
+      "confianza": "alta"
+    },
+    {
+      "id": "trayectoria",
+      "titular": "Trayectoria",
+      "año": "2012-2026",
+      "cifras": ["12", "3", "10"],
+      "texto": "12+ años dirigiendo estrategia y equipos · 3 sectores (educación superior, banca central, consultoría internacional) · 10+ instituciones y marcas lideradas",
+      "confianza": "alta"
+    },
+    {
+      "id": "moneda-90",
+      "titular": "Moneda conmemorativa de los 90 años del Banco de la República",
+      "año": "2013",
+      "rol": "Autor del diseño",
+      "cifras": ["90"],
+      "texto": "Autor de la moneda conmemorativa de los 90 años del Banco de la República",
+      "confianza": "alta"
+    },
+    {
+      "id": "crea",
+      "titular": "Laboratorio CREA — Uniandes y Schlumberger (SLB)",
+      "rol": "Fundador y director",
+      "cifras": [],
+      "texto": "Formación STEAM+ en alianza universidad–empresa, con alcance nacional",
+      "confianza": "alta"
+    },
+    {
+      "id": "eseit",
+      "titular": "Profesor de posgrado — ESEIT",
+      "año": "2026",
+      "cifras": [],
+      "texto": "Especializaciones en Gerencia Comercial y en Marketing e Inteligencia Artificial",
+      "confianza": "alta"
+    },
+    {
+      "id": "formacion",
+      "titular": "Formación",
+      "año": "2009-2021",
+      "cifras": ["2019", "2021", "2004", "2009"],
+      "texto": "Magíster en Diseño, Universidad de los Andes (2019–2021) · Diseño Gráfico B.F.A., Universidad Jorge Tadeo Lozano (2004–2009)",
+      "confianza": "alta"
+    },
+    {
+      "id": "orcid",
+      "titular": "Identificador de investigador",
+      "cifras": ["0000-0002-3485-718X"],
+      "texto": "ORCID 0000-0002-3485-718X",
+      "confianza": "alta"
+    }
+  ],
+
+  "requierenConfirmacion": [
+    {
+      "$comment": "Cifras que aparecen en src/data/blog.ts pero NO en portfolio.ts. No se pueden publicar hasta que Camilo confirme la fuente. El validador las trata como NO permitidas.",
+      "id": "uniandes-inscripciones",
+      "texto": "+20% en inscripciones (Uniandes 2021-2023), +40% en tráfico web, +75% en engagement",
+      "porQue": "Aparecen en un post del blog del sitio, sin fuente citada. Antes de usarlas en LinkedIn hace falta el informe o el panel que las respalde."
+    }
+  ],
+
+  "citasPropias": [
+    {
+      "id": "tocar-decidir",
+      "texto": "Empecé diseñando cosas que se podían tocar y terminé diseñando algo menos visible pero más decisivo: la forma en que las organizaciones piensan, comunican y deciden.",
+      "fuente": "camiloayala.com, sección Sobre mí"
+    },
+    {
+      "id": "amplifica",
+      "texto": "La IA no reemplaza la creatividad, la amplifica.",
+      "fuente": "camiloayala.com, blog"
+    },
+    {
+      "id": "proyectos-de-vida",
+      "texto": "El marketing educativo no vende programas, construye proyectos de vida.",
+      "fuente": "camiloayala.com, blog"
+    },
+    {
+      "id": "entender-antes",
+      "texto": "Llegué a la estrategia desde el diseño, y esa formación es la que me enseñó a entender problemas complejos antes de resolverlos.",
+      "fuente": "camiloayala.com, sección Sobre mí"
+    },
+    {
+      "id": "campo-escritorio",
+      "texto": "El mejor diseño viene del campo, no del escritorio.",
+      "fuente": "camiloayala.com, blog"
+    }
+  ]
+}
