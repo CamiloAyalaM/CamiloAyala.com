@@ -168,6 +168,27 @@ if (existsSync(angulosPath)) {
   }
 }
 
+// Deriva de voz: la primera tanda de esta parrilla sonaba a "gurú de LinkedIn"
+// — 7 de 8 piezas cerraban en pregunta retórica y repetían el mismo arco
+// anécdota→lección. Camilo lo señaló y quedó documentado en la skill de
+// copywriting; esto lo convierte en comprobación, no solo en instrucción.
+const conCaption = piezas.piezas.filter((p) => typeof p.caption === 'string' && p.caption.trim());
+const preguntas = conCaption.filter((p) => p.caption.trim().endsWith('?'));
+if (preguntas.length > Math.ceil(conCaption.length * 0.15)) {
+  warns.push(
+    `${preguntas.length}/${conCaption.length} captions terminan en pregunta retórica ` +
+    `(máx recomendado ~1 de cada 8): ${preguntas.map((p) => p.slug).join(', ')}. ` +
+    `Es la firma más reconocible de un texto genérico — variar el cierre.`,
+  );
+}
+const antitesis = conCaption.filter((p) => /\bno fue\b[^.]*\bfue\b/i.test(p.caption));
+if (antitesis.length > 1) {
+  warns.push(
+    `la construcción "no fue X, fue Y" aparece en ${antitesis.length} piezas: ` +
+    `${antitesis.map((p) => p.slug).join(', ')}. Reescribir salvo en una.`,
+  );
+}
+
 // Mezcla de pilares.
 const objetivo = { 1: 25, 2: 25, 3: 20, 4: 15, 5: 15 };
 const total = piezas.piezas.length;
@@ -195,8 +216,15 @@ mkdirSync(OUT, { recursive: true });
 // Salto de página para que el carrusel se imprima a PDF, una lámina por página.
 const PAGEBREAK = '.sig{page-break-after:always;break-after:page}@page{size:1080px 1350px;margin:0}';
 
+// El código de lámina (mejora del sistema visual) usa la posición real en la
+// tanda programada, no el orden en que se escribieron las piezas.
+const ordenCalendario = [...calendario.entradas].sort((a, b) => a.fecha.localeCompare(b.fecha));
+const totalTanda = ordenCalendario.length;
+
 for (const p of piezas.piezas) {
-  const html = shell(p.slug, PLANTILLAS[p.template](p), p.template === 'carousel' ? PAGEBREAK : '');
+  const posicion = ordenCalendario.findIndex((e) => e.slug === p.slug) + 1;
+  const ctx = { index: posicion || 1, total: totalTanda };
+  const html = shell(p.slug, PLANTILLAS[p.template](p, ctx), p.template === 'carousel' ? PAGEBREAK : '');
   writeFileSync(resolve(OUT, `${p.slug}.html`), html);
 }
 

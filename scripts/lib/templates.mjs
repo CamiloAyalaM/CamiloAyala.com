@@ -1,7 +1,13 @@
 /**
- * Las seis plantillas. Viven aparte de build-social.mjs para poder probarlas
- * con datos fijos: un cambio aquí que rompa un template sale como fallo de
- * prueba y no como un PNG raro que alguien tiene que notar a ojo (mejora E7).
+ * Las seis plantillas — sistema "El plano".
+ *
+ * Cada pieza es una lámina: marcas de registro, cartela de título con código
+ * de plano, un lomo con el kicker de canto, y un único ángulo de construcción
+ * (84.7°, el de la apertura real del isotipo) como constante silenciosa.
+ *
+ * Viven aparte de build-social.mjs para poder probarlas con datos fijos: un
+ * cambio aquí que rompa un template sale como fallo de prueba y no como un
+ * PNG raro que alguien tiene que notar a ojo (mejora E7).
  */
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -14,12 +20,16 @@ const P = (p) => resolve(ROOT, p);
 const ISO_DARK = readFileSync(P('public/assets/img/CA-ISO-Black.svg'), 'utf8');
 const ISO_LIGHT = readFileSync(P('public/assets/img/CA-ISO-White.svg'), 'utf8');
 
-
 export const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 export const gold = (s) => esc(s).replace(/\{([^}]+)\}/g, '<em class="hl">$1</em>');
 const mark = (tono) => (tono === 'dark' ? ISO_LIGHT : ISO_DARK)
   .replace(/<\?xml[^>]*\?>\s*/, '')
   .replace('<svg', '<svg class="mark" aria-label="Camilo Ayala"');
+
+const PILARES = {
+  1: 'Diseño que decide', 2: 'IA con criterio', 3: 'Dirección y liderazgo',
+  4: 'Educación que forma', 5: 'Oficio y trayectoria',
+};
 
 /**
  * QA en la pieza ya renderizada, no en el CSS (mejoras C2 y C7).
@@ -111,94 +121,123 @@ ${QA_SCRIPT}
 `;
 }
 
-function canvas(p, kind, inner, i = '') {
-  return `<div class="sig sig--${kind} sig--${p.tono}" data-slug="${p.slug}${i}">
-  <div class="cut-ring" style="width:760px;height:760px;right:-190px;bottom:-230px"></div>
+/** Las cuatro marcas de registro, comunes a toda lámina. */
+const REG = ['tl', 'tr', 'bl', 'br'].map((c) => `<div class="reg reg--${c}"></div>`).join('');
+
+/** El único ángulo del sistema: 84.7°, la apertura real del isotipo. */
+const ANGLE = `<div class="angle"></div><div class="angle-lbl">84.7°</div>`;
+
+const SPINE = (p) => `<div class="spine"><span class="spine-txt">${esc(p.kicker)}</span></div>`;
+
+/** El código de lámina: CA · pilar-plantilla · posición en la tanda. */
+function tblock(p, ctx) {
+  const codigo = `CA · ${String(p.pilar).padStart(2, '0')} · ${String(ctx.index).padStart(2, '0')}/${String(ctx.total).padStart(2, '0')}`;
+  return `
+  <div class="tblock-rule"></div>
+  <div class="tblock">
+    <span class="tblock-code">${esc(codigo)}</span>
+    <span class="tblock-pilar">${esc(PILARES[p.pilar] ?? '')}</span>
+    ${mark(p.tono)}
+  </div>`;
+}
+
+function lamina(p, kind, inner, ctx, suffix = '', extra = '') {
+  const conCaption = extra.includes('caption');
+  return `<div class="sig sig--${kind} sig--${p.tono}${conCaption ? ' sig--has-caption' : ''}" data-slug="${p.slug}${suffix}">
+  ${REG}
+  ${ANGLE}
+  ${SPINE(p)}
   ${inner}
+  ${tblock(p, ctx)}
 </div>`;
 }
 
-const cabecera = (p) => `<div class="tag">${esc(p.kicker)}</div>`;
-const pie = (p, extra = '') => `<div class="foot">
-    <div class="src">${extra}</div>
-    ${mark(p.tono)}
-  </div>`;
-
-function tplPost(p) {
-  return canvas(p, 'post', `
-  ${cabecera(p)}
-  <div style="margin:auto 0">
-    <h1 class="h">${gold(p.headline)}</h1>
-    <hr class="cut-rule cut-rule--short" style="margin-top:44px">
-  </div>
-  ${pie(p, 'camiloayala.com')}`);
+function tplPost(p, ctx) {
+  return lamina(p, 'post', `
+  <div class="field">
+    <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
+  </div>`, ctx);
 }
 
-function tplStat(p) {
+function tplStat(p, ctx) {
   const s = p.stat;
-  // La unidad va en su propia línea. Inline fue exactamente el fallo que
-  // LogiMiles documentó: una unidad larga desborda el lienzo.
   const cifra = `${s.prefix ?? ''}${s.n}`;
   const escala = cifra.length >= 7 ? 'sm' : cifra.length >= 5 ? 'md' : 'lg';
-  return canvas(p, 'stat', `
-  ${cabecera(p)}
-  <div style="margin-top:auto">
-    <div class="stat-n stat-n--${escala}">${esc(cifra)}</div>
-    <div class="stat-u">${esc(s.unit)}</div>
+  return lamina(p, 'stat', `
+  <div class="field">
+    <div class="stat-row">
+      <span class="stat-n stat-n--${escala}">${esc(cifra)}</span>
+      <span class="stat-leader"></span>
+      <span class="stat-u">${esc(s.unit)}</span>
+    </div>
     <div class="stat-l">${esc(s.label)}</div>
   </div>
-  <hr class="cut-rule cut-rule--short" style="margin:40px 0">
-  ${pie(p, esc(s.source))}`);
+  <div class="caption">${esc(s.source)}</div>`, ctx, '', 'caption');
 }
 
-function tplQuote(p) {
-  return canvas(p, 'quote', `
-  ${cabecera(p)}
-  <div style="margin:auto 0">
-    <div class="quote-mark">&ldquo;</div>
-    <blockquote class="h">${gold(p.quote.text.replace(p.quote.hl, `{${p.quote.hl}}`))}</blockquote>
-  </div>
-  ${pie(p, 'Camilo Ayala Monje')}`);
-}
-
-function tplStory(p) {
-  return canvas(p, 'story', `
-  ${cabecera(p)}
-  <h1 class="h" style="margin-top:64px">${gold(p.headline)}</h1>
-  ${pie(p, 'camiloayala.com')}`);
-}
-
-function tplBanner(p) {
-  return canvas(p, 'banner', `
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:48px;height:100%">
-    <div>
-      ${cabecera(p)}
-      <h1 class="h" style="margin-top:18px">${gold(p.headline)}</h1>
+function tplQuote(p, ctx) {
+  // El tamaño responde a la longitud real de la cita — una columna de 40ch
+  // a 52px desborda si la cita pasa de unos 90 caracteres.
+  const len = p.quote.text.length;
+  const talla = len > 140 ? ' h--sm' : len > 90 ? ' h--md' : '';
+  return lamina(p, 'quote', `
+  <div class="field">
+    <div class="note">
+      <span class="note-dot">&rdquo;</span>
+      <div class="note-body">
+        <blockquote class="h${talla}">${gold(p.quote.text.replace(p.quote.hl, `{${p.quote.hl}}`))}</blockquote>
+        <div class="note-attr">Camilo Ayala Monje</div>
+      </div>
     </div>
-    ${mark(p.tono)}
-  </div>`);
+  </div>`, ctx);
+}
+
+function tplStory(p, ctx) {
+  return lamina(p, 'story', `
+  <div class="field">
+    <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
+  </div>`, ctx);
+}
+
+function tplBanner(p, ctx) {
+  return `<div class="sig sig--banner sig--${p.tono}" data-slug="${p.slug}">
+  ${REG}
+  <div class="field">
+    <h1 class="h">${gold(p.headline)}</h1>
+  </div>
+  <div style="position:absolute;right:64px;top:50%;transform:translateY(-50%)">${mark(p.tono)
+    .replace('class="mark"', 'class="mark" style="width:64px"')}</div>
+</div>`;
 }
 
 /** El carrusel alterna tonos lámina a lámina: nunca dos oscuras seguidas. */
-function tplCarousel(p) {
+function tplCarousel(p, ctx) {
   const alt = p.tono === 'dark' ? 'paper' : 'dark';
-  const portada = canvas({ ...p }, 'carousel', `
-  ${cabecera(p)}
-  <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
-  <hr class="cut-rule cut-rule--short" style="margin:40px 0">
-  ${pie(p, 'Camilo Ayala Monje · camiloayala.com')}`, '-00');
+  const total = p.slides.length + 1;
+
+  const scale = (actual) => `<div class="scale">
+    ${Array.from({ length: total }, (_, i) =>
+      `<span class="scale-tick${i === actual ? ' scale-tick--on' : ''}"></span>`).join('')}
+    <span class="scale-n">${String(actual + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}</span>
+  </div>`;
+
+  const portada = lamina(p, 'carousel', `
+  <div class="field">
+    ${scale(0)}
+    <h1 class="h" style="margin-top:auto">${gold(p.headline)}</h1>
+  </div>`, { ...ctx, index: ctx.index }, '-00');
 
   const laminas = p.slides.map((s, i) => {
     const tono = i % 2 === 0 ? alt : p.tono;
-    return canvas({ ...p, tono }, 'carousel', `
-  <div class="slide-n">${esc(s.n)} / ${String(p.slides.length).padStart(2, '0')}</div>
-  <h2 class="h" style="font-size:62px;margin-top:auto">${gold(s.t)}</h2>
-  <p class="lead" style="margin-top:28px;max-width:30ch">${esc(s.d)}</p>
-  ${pie({ ...p, tono }, '')}`, `-${s.n}`);
+    return lamina({ ...p, tono }, 'carousel', `
+  <div class="field">
+    ${scale(i + 1)}
+    <h2 class="h" style="font-size:56px;margin:auto 0 0">${gold(s.t)}</h2>
+    <p class="lead" style="margin-top:24px">${esc(s.d)}</p>
+  </div>`, ctx, `-${s.n}`);
   });
 
   return [portada, ...laminas].join('\n');
 }
 
 export const PLANTILLAS = { post: tplPost, stat: tplStat, quote: tplQuote, carousel: tplCarousel, story: tplStory, banner: tplBanner };
-

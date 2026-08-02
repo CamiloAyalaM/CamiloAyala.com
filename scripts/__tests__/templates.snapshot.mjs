@@ -59,7 +59,7 @@ mkdirSync(SNAP, { recursive: true });
 let fallos = 0, nuevos = 0, ok = 0;
 
 for (const [nombre, fixture] of Object.entries(FIXTURES)) {
-  const html = shell(nombre, PLANTILLAS[fixture.template](fixture));
+  const html = shell(nombre, PLANTILLAS[fixture.template](fixture, { index: 3, total: 8 }));
 
   for (const [desc, fn] of INVARIANTES) {
     if (!fn(html, fixture)) {

@@ -19,24 +19,18 @@
 
 **slug:** `llegue-desde-el-diseno` · **tono:** dark · **vía:** bridge · **archivo:** `llegue-desde-el-diseno.png`
 
-**Titular de la pieza:** El diseño no es la parte final del proceso. Es la parte que enseña a **mirar**.
+**Titular de la pieza:** El brief que nadie **cuestiona** es el que falla.
 
 **Caption:**
 
 ```
-Durante años pensé que mi trabajo era que las cosas se vieran bien.
+En 2013 me encargaron diseñar la moneda que conmemora los 90 años del Banco de la República.
 
-Entré a diseñar objetos, piezas, exposiciones. Cosas que se podían tocar. En el Banco de la República diseñé desde museografía hasta la moneda conmemorativa de los 90 años, que todavía circula.
+Un objeto redondo, dos caras, algo que cabe en la palma de una mano. El primer brief pedía «algo que represente la historia del Banco» — una frase que suena a instrucción y no dice nada: no dice qué historia, para quién, ni por qué eso tiene que resumirse en un objeto que va a circular en los bolsillos de gente que nunca leyó el brief.
 
-Pero empecé a notar algo incómodo: los proyectos que fracasaban no fracasaban por el diseño. Fracasaban antes. Fracasaban porque nadie se había puesto de acuerdo en qué problema estábamos resolviendo.
+Pasé más tiempo discutiendo esa frase que dibujando. Qué símbolo sobrevive reducido al tamaño de una moneda sin volverse ilegible. Qué elige una institución cuando tiene que resumir 90 años en algo que se sostiene entre dos dedos.
 
-Ahí entendí que el diseño no es la capa que se aplica al final. Es la disciplina que enseña a mirar.
-
-La maestría me dio el lenguaje para nombrarlo: entender problemas complejos antes de resolverlos. No es una frase bonita, es una secuencia. Primero entiendes. Y entender toma más tiempo del que cualquier comité quiere darte.
-
-Hoy dirijo equipos y acompaño instituciones, y lo que pongo sobre la mesa no es criterio estético. Es la terquedad de no empezar a resolver hasta que el problema esté bien planteado.
-
-¿Cuál fue el último proyecto en el que te diste cuenta, tarde, de que estaban resolviendo el problema equivocado?
+Esa moneda sigue circulando. Y ahí aprendí algo que no tiene que ver con diseñar monedas: el trabajo real casi nunca es resolver el brief que llega. Es encontrar cuál de sus palabras todavía no significa nada.
 ```
 
 **Hashtags:** #DiseñoEstratégico #Liderazgo #TomaDeDecisiones
@@ -56,17 +50,11 @@ Hoy dirijo equipos y acompaño instituciones, y lo que pongo sobre la mesa no es
 **Caption:**
 
 ```
-Publiqué una investigación sobre diseño generativo y al año siguiente la presenté en Oporto.
+Presenté esta investigación en Oporto, en ECADE 2022, y me sorprendió más quién preguntaba que cuántos.
 
-Lo que más me sorprendió no fue cuánta gente la consultó. Fue quiénes preguntaban.
+No eran diseñadores. Eran directivos, y casi todos preguntaban lo mismo con palabras distintas: si esto les iba a quitar el equipo.
 
-No eran diseñadores. Eran directivos queriendo saber una sola cosa: si la máquina iba a reemplazar a su equipo.
-
-Mi respuesta entonces es la misma de hoy. La IA no reemplaza la creatividad, la amplifica. Pero sí desplaza a quien no aprenda a trabajar con ella.
-
-La diferencia entre las dos frases no es matiz. Es la decisión de si formas a tu equipo o lo reduces.
-
-¿En tu organización ya distinguen esas dos cosas?
+La respuesta corta es no. La completa es que sí les quita el equipo a los que no aprendan a trabajar con esto — y esa distinción es la parte de la respuesta que a nadie le gusta escuchar.
 ```
 
 **Hashtags:** #InteligenciaArtificial #Diseño #Investigación
@@ -94,13 +82,13 @@ La diferencia entre las dos frases no es matiz. Es la decisión de si formas a t
 **Caption:**
 
 ```
-Casi ningún encargo llega como problema. Llega como solución: una campaña, un rediseño, un embudo nuevo.
+Casi ningún encargo llega como un problema. Llega ya resuelto: una campaña, un rediseño, un embudo nuevo.
 
-La parte cara del trabajo no es ejecutar. Es descubrir, a tiempo, que lo que hay que resolver es otra cosa.
+La parte cara del trabajo no es ejecutar esa solución. Es notar, a tiempo, que el problema real es otro.
 
-Este es el método que uso, en siete pasos. No tiene nada de sofisticado — su dificultad es política, no técnica: exige aguantar la presión de no estar produciendo mientras todavía estás entendiendo.
+Este es el método que uso, en siete pasos. No tiene nada de sofisticado — lo difícil no es técnico, es aguantar la presión de seguir preguntando cuando ya deberías estar produciendo algo.
 
-¿En tu organización el diagnóstico es una etapa, o es lo que se salta cuando hay afán?
+En la mayoría de las organizaciones que conozco, el diagnóstico no es una etapa: es lo primero que se recorta cuando hay afán.
 ```
 
 **Hashtags:** #DesignThinking #Estrategia #Consultoría
@@ -118,21 +106,15 @@ Este es el método que uso, en siete pasos. No tiene nada de sofisticado — su 
 **Caption:**
 
 ```
-Hace unos años defendí una decisión durante tres reuniones seguidas.
+El equipo tenía razón. Yo tenía el cargo.
 
-El equipo no estaba de acuerdo. Lo dijeron bien, con datos, sin drama. Y yo seguí defendiéndola, porque ya la había presentado hacia arriba y devolverme tenía un costo que no quería pagar.
+Habíamos discutido un plan durante tres reuniones. Ellos decían que el cronograma no alcanzaba, y no en abstracto: con números, con nombres de quién iba a tener que quedarse hasta tarde. Yo ya había presentado esa fecha hacia arriba, y devolverme tenía un costo que no quería pagar. Insistí.
 
-Salió mal. Previsiblemente mal.
+Salió mal, y salió mal exactamente por donde ellos habían dicho que iba a salir mal.
 
-Lo que aprendí no fue «hay que escuchar al equipo». Eso ya lo sabía, lo decía en las entrevistas. Lo que aprendí fue por qué no lo hice: no era falta de escucha, era miedo a quedar mal.
+Los había escuchado las tres veces. El problema no era ese. El problema era que corregir en público costaba más, en mi cabeza, que fallar en privado.
 
-Dirigir tiene ese costo que nadie te cuenta. A veces la decisión correcta te obliga a reconocer en público que la anterior era tuya y era mala.
-
-Desde entonces hago una cosa distinta. Cuando alguien del equipo insiste por tercera vez en algo, paro y pregunto qué está viendo que yo no veo. En voz alta, delante de todos.
-
-No siempre tienen razón. Pero la vez que la tienen, paga todas las demás.
-
-¿Cuándo fue la última vez que cambiaste de opinión delante de tu equipo?
+Desde entonces hago una cosa distinta: cuando alguien insiste por tercera vez en lo mismo, paro la reunión y pregunto qué está viendo que yo no veo — en voz alta, delante de todos, aunque eso signifique deshacer algo que ya presenté como decidido.
 ```
 
 **Hashtags:** #Liderazgo #Equipos #Gerencia
@@ -150,11 +132,9 @@ No siempre tienen razón. Pero la vez que la tienen, paga todas las demás.
 ```
 Lo escribí para mi sitio, pero es la frase que mejor resume estos años.
 
-No describe una promoción de carrera. Describe un cambio de material: de lo que se toca a lo que se decide.
+No describe un ascenso. Describe un cambio de material: de lo que se toca a lo que se decide.
 
-Y el oficio no cambió tanto como parece. Sigue siendo entender antes de resolver, sigue siendo iterar, sigue siendo aceptar que la primera versión está mal.
-
-Solo que el objeto ahora es una conversación.
+El oficio no cambió tanto como parece — sigue siendo entender antes de resolver, seguir iterando, aceptar que la primera versión está mal. Solo que el objeto ahora es una conversación.
 ```
 
 **Hashtags:** #Diseño #Trayectoria
@@ -170,21 +150,15 @@ Solo que el objeto ahora es una conversación.
 **Caption:**
 
 ```
-Llevo años enseñando IA, primero a diseñadores y ahora en posgrados de gerencia comercial y marketing.
+A un diseñador le enseñas la herramienta. A un directivo le enseñas a decidir.
 
-Son dos cursos distintos aunque el temario se parezca.
+Llevo años enseñando IA — primero a diseñadores, ahora en posgrados de gerencia comercial y de marketing e inteligencia artificial. El temario se parece. La clase no.
 
-A un diseñador le enseñas la herramienta: qué hace, dónde se rompe, cómo se combina con lo que ya sabe hacer. El aprendizaje es de oficio.
+A un diseñador le explico qué hace la herramienta, dónde se rompe, cómo se combina con lo que ya sabe. Es una clase de oficio.
 
-A un directivo la herramienta le importa poco, y hace bien. Lo que necesita es otra cosa: saber qué preguntar cuando su equipo le presenta un piloto, distinguir un caso de uso real de uno que solo suena moderno, y entender qué queda de su criterio profesional cuando la máquina ya redacta, resume y propone.
+A un directivo la herramienta casi no le interesa, y tiene razón: en su silla nunca va a escribir el prompt. Lo que necesita es otra cosa — qué preguntar cuando su equipo le presenta un piloto, y qué queda de su criterio cuando la máquina ya redacta, resume y propone por él.
 
-Esa última pregunta es la que aparece siempre, y casi nunca en voz alta.
-
-Mi respuesta es que el criterio no se automatiza porque no es información: es haber visto fallar cosas parecidas antes. La IA acelera la producción de opciones. Elegir sigue siendo tuyo, y elegir es el trabajo.
-
-Enseñar esto me obligó a ordenar lo que hago cuando decido. Resulta que dar clase es la forma más incómoda de auditarse.
-
-¿Qué le enseñarías tú a alguien que va a tomar decisiones con IA la próxima semana?
+Esa segunda pregunta la hacen casi siempre en el receso, nunca en clase. Como si responderla en público fuera admitir que todavía no la tienen resuelta.
 ```
 
 **Hashtags:** #InteligenciaArtificial #EducaciónEjecutiva #Docencia
@@ -207,20 +181,16 @@ Enseñar esto me obligó a ordenar lo que hago cuando decido. Resulta que dar cl
 04. **Estorba: entender a una persona.** — En MODULARIO los vendedores corrigieron un diseño que en papel era impecable. Eso no sale de un modelo.
 05. **Amplifica: la primera versión.** — El folio en blanco cuesta caro. Empezar por un borrador malo es más rápido que empezar por nada.
 06. **Estorba: la versión final.** — Lo que se publica lleva tu nombre. Si no puedes defender cada frase, no está terminado.
-07. **La regla.** — Úsala donde el costo del error sea bajo y la variedad valga. Apártala donde haya que responder por la decisión.
+07. **El costo de equivocarse.** — Ahí está la única pregunta que importa: cuánto cuesta si esta variante está mal, y quién lo paga.
 
 **Caption:**
 
 ```
-La discusión sobre IA se ha vuelto binaria y por eso es inútil: o reemplaza todo, o es humo.
+La discusión sobre IA se volvió binaria y por eso no sirve para nada: o reemplaza todo, o es humo.
 
-Después de investigarla, enseñarla y usarla en proyectos reales, lo que tengo no es una postura. Es un criterio de reparto: dónde amplifica de verdad y dónde estorba.
+Después de investigarla, enseñarla y usarla en proyectos reales, lo que tengo no es una postura. Es un criterio de reparto entre dónde amplifica y dónde estorba — con los casos concretos donde he visto cada cosa, ninguno hipotético.
 
-Lo resumí en siete láminas, con los casos concretos donde he visto cada cosa. Ninguno es hipotético.
-
-El patrón, si prefieres el atajo: sirve donde el costo del error es bajo y la variedad tiene valor. Estorba donde hay que responder por la decisión ante alguien.
-
-¿Dónde la has visto estorbar en tu propio trabajo?
+El patrón es simple, y por eso casi nadie lo aplica: sirve donde el costo de una mala opción es bajo. Estorba donde alguien tiene que responder por la decisión.
 ```
 
 **Hashtags:** #InteligenciaArtificial #Estrategia #Criterio
@@ -240,15 +210,13 @@ El patrón, si prefieres el atajo: sirve donde el costo del error es bajo y la v
 **Caption:**
 
 ```
-Grabado alemán del siglo XVI. Sobre el papel, el público más difícil que te puedan encargar.
+Grabado alemán del siglo XVI. Sobre el papel, la exposición menos taquillera que nos podían encargar.
 
-La tentación es bajar el nivel: simplificar, poner el dato curioso, tratar al visitante como si no fuera capaz.
+La respuesta obvia era bajar el nivel: explicarlo todo, poner el dato curioso, asumir que nadie iba a mirar de cerca un grabado de hace cinco siglos.
 
-Hicimos lo contrario. Partimos de que la obra aguanta el examen de cerca, y construimos las herramientas para mirarla así: alta resolución hasta ver la línea del buril.
+Hicimos lo contrario. Apostamos a que la obra aguanta el examen de cerca, y construimos un micrositio y una app para acercarse hasta la línea del buril. No hubo que hacer accesible a Durero. Hubo que quitar lo que estorbaba entre él y la gente que sí quería mirar.
 
-No hubo que hacer accesible a Durero. Hubo que quitar lo que estorbaba entre él y la gente.
-
-¿Qué estás simplificando que en realidad solo habría que acercar?
+115.000 personas miraron de cerca ese año. La exposición «difícil» fue la que más gente cruzó la puerta a ver.
 ```
 
 **Hashtags:** #Cultura #ExperienciaDeUsuario #Divulgación

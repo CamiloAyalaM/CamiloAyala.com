@@ -1,278 +1,236 @@
 /* ============================================================
-   REGISTRO VISUAL — piezas sociales de Camilo Ayala
+   REGISTRO VISUAL — "El plano"
    ------------------------------------------------------------
-   Estructura de capas heredada de LogiMiles:
-     fondo con glow -> vidrio -> tipografía -> píldora
-   Regla: cero sombra dura, todo por luz.
+   Camilo es diseñador antes que estratega: tesis de maestría en diseño
+   paramétrico, moneda del Banco de la República, museografía de exposiciones.
+   Su isotipo no es un logo cualquiera — es geometría de compás y regla: un
+   anillo con dos cortes radiales y un triángulo entallado. Medido contra el
+   archivo oficial, esa apertura es exactamente 84.7°.
 
-   El recurso gráfico propio es EL CORTE: la interrupción del trazo
-   que el monograma repite en el arco de la C, en la entalladura de
-   la A y en cada letra del logotipo de plantilla. De ahí salen
-   .cut-rule, .cut-ring y .cut-frame. No se importa nada ajeno.
+   El sistema no decora con ese dato: lo USA como constante de composición.
+   Cada pieza se trata como una lámina de plano técnico — marcas de registro,
+   cartela de título, un ángulo de construcción real en vez de un glow
+   genérico. Nadie más puede tener este número en su sistema de marca.
+
+   Cero glow radial, cero número-hero centrado, cero comilla gigante.
+   Esos tres son el default de cualquier pieza social genérica.
    ============================================================ */
 
 @import url('../tokens/build/tokens.css');
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 html, body { background: #fff; }
 
-/* ── Lienzos fijos ───────────────────────────────────────── */
+/* El ángulo real del corte, medido contra CA-ISO-Black.svg. Todo lo que rota
+   en este sistema rota este mismo número — es la única "licencia" del sistema,
+   y se repite a propósito en vez de inventar ángulos distintos por pieza. */
+:root { --ang: 84.7deg; --ang-c: -5.3deg; }
+
 .sig {
   position: relative;
   overflow: hidden;
   font-family: var(--sans);
-  display: flex;
-  flex-direction: column;
   isolation: isolate;
 }
-.sig--post,
-.sig--stat,
-.sig--quote    { width: 1080px; height: 1080px; padding: 88px; }
-.sig--carousel { width: 1080px; height: 1350px; padding: 88px; }
-.sig--story    { width: 1080px; height: 1920px; padding: 100px 88px 160px; }
-.sig--banner   { width: 1584px; height: 396px;  padding: 56px 72px; }
+.sig--post, .sig--stat, .sig--quote { width: 1080px; height: 1080px; }
+.sig--carousel { width: 1080px; height: 1350px; }
+.sig--story    { width: 1080px; height: 1920px; }
+.sig--banner   { width: 1584px; height: 396px; }
 
-/* ── Tonos. Nunca dos oscuros seguidos: el ritmo lo impone
-      la parrilla, no la plantilla. ─────────────────────────── */
-.sig--light { background: var(--bg);   --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); --mark: var(--dark); }
-.sig--paper { background: var(--bg2);  --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); --mark: var(--dark); }
-.sig--dark  { background: var(--dark); --ink: var(--don); --ink2: rgba(245,245,247,.72); --dim: rgba(245,245,247,.55); --acc: var(--goldt); --mark: #fff; }
-
-/* ── Glow de marca. Luz, no sombra. ──────────────────────── */
-.sig::before {
-  content: '';
-  position: absolute;
-  z-index: -2;
-  width: 120%;
-  aspect-ratio: 1;
-  top: -45%;
-  right: -35%;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--gold25) 0%, transparent 62%);
-  pointer-events: none;
-}
-.sig--dark::before { background: radial-gradient(circle, rgba(201,161,74,.30) 0%, transparent 62%); }
-
-/* ── Vidrio esmerilado ───────────────────────────────────── */
-.glass {
-  background: rgba(255, 255, 255, .62);
-  backdrop-filter: blur(28px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: var(--r-card);
-  padding: 40px 44px;
-}
-.sig--dark .glass {
-  background: rgba(255, 255, 255, .06);
-  border-color: rgba(255, 255, 255, .10);
-}
+/* Tonos. Nunca dos oscuros seguidos — el ritmo lo impone la parrilla. */
+.sig--light { background: var(--bg);   --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); }
+.sig--paper { background: var(--bg2);  --ink: var(--fg); --ink2: var(--fg2); --dim: var(--muted); --acc: var(--gold-deep); }
+.sig--dark  { background: var(--dark); --ink: var(--don); --ink2: rgba(245,245,247,.72); --dim: rgba(245,245,247,.55); --acc: var(--goldt); }
 
 /* ============================================================
-   EL CORTE — recurso gráfico derivado del monograma
+   LA LÁMINA — marcas de registro, cartela, línea de construcción
    ============================================================ */
 
-/* Filete que se rompe. La apertura vive donde el anillo abre: a 1/6. */
-.cut-rule {
-  height: 2px;
-  border: 0;
-  background: linear-gradient(
-    to right,
-    var(--acc) 0 14%,
-    transparent 14% 20%,
-    var(--acc) 20% 100%
-  );
-  opacity: .9;
-}
-.cut-rule--short { width: 132px; }
+/* Marcas de registro: el gesto de una imprenta o un plano, no un adorno.
+   Cuatro L en las esquinas, dentro del margen. */
+.reg { position: absolute; width: 22px; height: 22px; opacity: .5; }
+.reg::before, .reg::after { content: ''; position: absolute; background: var(--acc); }
+.reg::before { width: 100%; height: 1px; }
+.reg::after  { width: 1px; height: 100%; }
+.reg--tl { top: 40px; left: 40px; }
+.reg--tr { top: 40px; right: 40px; }
+.reg--bl { bottom: 40px; left: 40px; }
+.reg--br { bottom: 40px; right: 40px; }
+.reg--tl::before, .reg--tl::after { top: 0; left: 0; }
+.reg--tr::before { top: 0; right: 0; }
+.reg--tr::after  { top: 0; right: 0; }
+.reg--bl::before { bottom: 0; left: 0; }
+.reg--bl::after  { bottom: 0; left: 0; }
+.reg--br::before { bottom: 0; right: 0; }
+.reg--br::after  { bottom: 0; right: 0; }
 
-/* Arco con apertura: el mismo gesto del isotipo, a escala decorativa.
-   84.7 grados de apertura a la derecha, como en la marca. */
-.cut-ring {
+/* La línea de construcción: el único ángulo del sistema, con su rótulo.
+   Deliberadamente casi invisible — es una constante, no una decoración. */
+.angle {
   position: absolute;
-  border-radius: 50%;
-  border: 2px solid var(--acc);
-  opacity: .22;
-  -webkit-mask-image: conic-gradient(from -42.35deg, transparent 0 84.7deg, #000 84.7deg 360deg);
-          mask-image: conic-gradient(from -42.35deg, transparent 0 84.7deg, #000 84.7deg 360deg);
-  z-index: -1;
-  pointer-events: none;
+  top: 96px; right: 64px;
+  width: 130px; height: 1px;
+  background: var(--acc);
+  opacity: .16;
+  transform-origin: 100% 50%;
+  transform: rotate(var(--ang-c));
 }
-
-/* Marco de trazo interrumpido para encuadrar un dato. */
-.cut-frame {
-  position: relative;
-  padding: 34px 38px;
-}
-.cut-frame::before,
-.cut-frame::after {
-  content: '';
+.angle-lbl {
   position: absolute;
-  width: 64px;
-  height: 64px;
-  border: 2px solid var(--acc);
+  top: 70px; right: 40px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
   opacity: .55;
 }
-.cut-frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-.cut-frame::after  { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+/* El kicker vive de canto, como el lomo de un plano encuadernado. */
+.spine {
+  position: absolute;
+  left: 40px; top: 96px; bottom: 156px;
+  display: flex; align-items: flex-end;
+}
+.spine-txt {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--acc);
+  white-space: nowrap;
+}
+
+/* El campo de contenido: lo que antes flotaba centrado ahora responde
+   al margen que dejan el lomo y la cartela. */
+.field {
+  position: absolute;
+  left: 92px; right: 64px; top: 64px; bottom: 112px;
+  display: flex; flex-direction: column;
+}
+.sig--has-caption .field { bottom: 210px; }
+.sig--banner .field { left: 88px; right: 220px; top: 0; bottom: 0; justify-content: center; }
+.sig--story .field { bottom: 176px; }
+
+/* La cartela: código de lámina, pilar, isotipo — un solo objeto,
+   no un logo perdido en una esquina y un texto huérfano en la otra. */
+.tblock-rule {
+  position: absolute; left: 64px; right: 64px; bottom: 96px;
+  height: 1px; background: var(--acc); opacity: .3;
+}
+.tblock {
+  position: absolute; left: 64px; right: 64px; bottom: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+}
+.tblock-code {
+  font-size: 14px; font-weight: 600; letter-spacing: .06em;
+  color: var(--ink2); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.tblock-pilar {
+  font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--dim); text-align: right; flex: 1;
+}
+.tblock .mark { width: 30px; height: auto; flex: none; opacity: .9; }
+
+/* La cita/nota de pie: como un pie de figura de catálogo de museo —
+   coherente con su trabajo real en museografía. */
+.caption {
+  position: absolute; left: 64px; right: 64px; bottom: 108px;
+  font-size: 15px; line-height: 1.45; color: var(--dim); max-width: 56ch;
+}
 
 /* ============================================================
    TIPOGRAFÍA
    ============================================================ */
 
-/* Etiqueta de sección: filete dorado corto + texto en versalitas.
-   Es su firma en el sitio (.s-tag), aquí en formato pieza. */
-.tag {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: .10em;
-  text-transform: uppercase;
-  color: var(--acc);
-}
-.tag::before {
-  content: '';
-  width: 44px;
-  height: 2px;
-  background: currentColor;
-  flex: none;
-}
-
 .h {
   font-family: var(--display);
   font-weight: 600;
   letter-spacing: -.028em;
-  line-height: 1.06;
+  line-height: 1.05;
   color: var(--ink);
   text-wrap: balance;
 }
 .sig--post .h,
-.sig--carousel .h { font-size: 76px; }
-.sig--quote .h    { font-size: 64px; line-height: 1.18; letter-spacing: -.02em; }
-.sig--story .h    { font-size: 92px; }
-.sig--banner .h   { font-size: 46px; line-height: 1.14; }
+.sig--carousel .h { font-size: 72px; }
+/* max-width en "em": escala con el tamaño real del texto, a diferencia de
+   "ch" — que se resuelve contra la fuente del propio .note-body (16px), no
+   contra la del texto que contiene, y por eso partía la cita en una escalera
+   de líneas de una sola palabra. */
+.sig--quote .h    { font-size: 52px; line-height: 1.22; letter-spacing: -.015em; max-width: 13.5em; }
+.sig--quote .h--md { font-size: 42px; line-height: 1.28; max-width: 14.5em; }
+.sig--quote .h--sm { font-size: 34px; line-height: 1.34; max-width: 16em; }
+.sig--story .h    { font-size: 88px; }
+.sig--banner .h   { font-size: 44px; line-height: 1.12; }
 
-/* EL ACENTO: la palabra en dorado dentro del titular.
-   Equivalente de .sig__hl, pero tipográfico — sin bloque de color,
-   así el contraste no depende de la luminosidad del fondo. */
+/* El acento: subrayado de precisión, no un bloque de color ni un glow.
+   Se lee como una marca de énfasis de plano, no como un botón. */
 .hl {
   color: var(--acc);
   font-style: normal;
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .14em;
 }
 
 .lead {
-  font-size: 30px;
-  line-height: 1.5;
-  color: var(--ink2);
-  max-width: 24ch;
-}
-.sig--banner .lead { font-size: 20px; max-width: 44ch; }
-
-.foot {
-  margin-top: auto;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+  font-size: 26px; line-height: 1.5; color: var(--ink2); max-width: 30ch;
 }
 
-.src {
-  font-size: 18px;
-  line-height: 1.45;
-  color: var(--dim);
-  max-width: 46ch;
+/* ── El dato: renglón de cédula técnica, no número-hero centrado ── */
+.stat-row {
+  display: flex; align-items: baseline; gap: 18px; margin-top: auto;
 }
-
-/* ── El dato ─────────────────────────────────────────────── */
-/* La escala la elige la plantilla según cuántos caracteres tiene la cifra.
-   La unidad nunca va en línea con el número: ese fue el desborde que
-   LogiMiles detectó a ojo y que aquí rompe el build. */
 .stat-n {
-  font-family: var(--display);
-  font-weight: 700;
-  line-height: .88;
-  letter-spacing: -.045em;
-  color: var(--ink);
+  font-family: var(--display); font-weight: 700; line-height: .9;
+  letter-spacing: -.03em; color: var(--ink); white-space: nowrap;
 }
-.stat-n--lg { font-size: 232px; }
-.stat-n--md { font-size: 196px; }
-.stat-n--sm { font-size: 164px; }
-
+.stat-n--lg { font-size: 152px; }
+.stat-n--md { font-size: 124px; }
+.stat-n--sm { font-size: 100px; }
+.stat-leader {
+  flex: 1; height: 1px; background: var(--dim); opacity: .4;
+  margin-bottom: .38em; min-width: 40px;
+  background-image: linear-gradient(to right, currentColor 0 6px, transparent 6px 12px);
+  background-size: 12px 1px; background-repeat: repeat-x; background-color: transparent;
+  border-top: 1px solid var(--dim); opacity: .5;
+}
 .stat-u {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: 62px;
-  line-height: 1.1;
-  letter-spacing: -.02em;
-  color: var(--acc);
-  margin-top: 10px;
+  font-size: 30px; font-weight: 600; letter-spacing: -.01em;
+  color: var(--acc); margin-bottom: .1em; white-space: nowrap;
 }
-.stat-l {
-  font-size: 28px;
-  line-height: 1.4;
-  color: var(--ink2);
-  margin-top: 24px;
-  max-width: 26ch;
-}
+.stat-l { font-size: 24px; line-height: 1.45; color: var(--ink2); margin-top: 20px; max-width: 34ch; }
 
-/* ── Cita ────────────────────────────────────────────────── */
-.quote-mark {
-  font-family: var(--display);
-  font-size: 140px;
-  font-weight: 700;
-  line-height: .74;
-  color: var(--acc);
-  opacity: .30;
+/* ── Cita: anotación marginal, no comilla gigante decorativa ── */
+.note {
+  display: flex; align-items: flex-start; gap: 18px; margin-top: auto;
 }
+.note-dot {
+  width: 26px; height: 26px; flex: none; margin-top: .3em;
+  border: 1.5px solid var(--acc); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: var(--acc);
+}
+.note-body { max-width: 100%; }
+.note-attr { margin-top: 24px; font-size: 16px; color: var(--dim); }
 
-/* ── Píldora ─────────────────────────────────────────────── */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  border-radius: var(--r-chip);
-  background: var(--acc);
-  color: var(--bg);
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -.01em;
+/* ── Carrusel: barra de escala, no un contador de página plano ── */
+.scale {
+  position: absolute; left: 92px; top: 64px;
+  display: flex; align-items: center; gap: 6px;
 }
-.sig--dark .pill { color: var(--dark); }
-
-/* ── Marca de esquina ────────────────────────────────────── */
-/* El isotipo oficial no es cuadrado: viewBox 125.55 x 144.42.
-   La altura se deja libre para no deformarlo. */
-.mark {
-  width: 74px;
-  height: auto;
-  flex: none;
-  opacity: .92;
-}
-.sig--banner .mark { width: 54px; }
-
-/* ── Retrato ─────────────────────────────────────────────── */
-.portrait {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-size: cover;
-  background-position: center 14%;
-}
-.portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10,10,10,.30) 0%, rgba(10,10,10,.82) 68%);
-}
-
-/* ── Carrusel: numeración de lámina ──────────────────────── */
-.slide-n {
-  font-family: var(--display);
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--dim);
+.scale-tick { width: 5px; height: 14px; background: var(--dim); opacity: .3; }
+.scale-tick--on { background: var(--acc); opacity: 1; height: 20px; }
+.scale-n {
+  margin-left: 10px; font-size: 14px; font-weight: 600; color: var(--dim);
   font-variant-numeric: tabular-nums;
 }
+
+/* ============================================================
+   RESPONSIVE — n/a (piezas de tamaño fijo para exportación)
+   ============================================================ */

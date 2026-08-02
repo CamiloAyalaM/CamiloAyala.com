@@ -5,6 +5,35 @@ description: Escribe el copy de las piezas de LinkedIn de Camilo Ayala Monje con
 
 # La voz de Camilo Ayala
 
+## El fallo real que ya ocurrió una vez — léelo antes que todo lo demás
+
+La primera tanda que escribió esta skill sonaba a "gurú de LinkedIn": 7 de 8
+piezas terminaban en pregunta retórica, y las 8 seguían el mismo arco —
+anécdota → "lo que aprendí fue" → moraleja. Camilo lo señaló sin rodeos:
+*"predecible y robótico, muy autoinflado"*. Tenía razón. Diagnóstico exacto de
+lo que pasó, para no repetirlo:
+
+- **Un solo arco repetido ocho veces** es el problema de fondo, más que
+  cualquier frase suelta. Antes de exportar, cuenta cuántas piezas de la tanda
+  usan la estructura *anécdota personal → giro → lección*. Si son más de dos
+  o tres de ocho, para y reescribe con otra forma: opinión directa sin anécdota,
+  corrección honesta sin moraleja, distinción seca entre dos cosas, fragmento
+  breve sin arco.
+- **Máximo una pieza de cada ocho puede cerrar en pregunta retórica.** Antes
+  era el 90%. Cierra con una afirmación, una imagen o un dato — algo que se
+  sostenga solo, no que le pida tarea al lector.
+- **Nunca la construcción "no fue X, fue Y."** Apareció dos veces idéntica en
+  la primera tanda y es la firma más reconocible de un texto genérico. Si
+  aparece, se reescribe entero el párrafo, no solo la frase.
+- **Nada de aforismos que se venden solos** — "Dirigir tiene ese costo que
+  nadie te cuenta", "es la forma más incómoda de auditarse". Sustitúyelos por
+  el detalle concreto que los provocó: qué dijeron exactamente, qué se hizo
+  distinto la próxima vez.
+- **La especificidad es la prueba de que es real.** Un número, un año, un
+  objeto físico (una moneda, un grabado, un cronograma) ancla el texto; una
+  reflexión abstracta sobre "liderazgo" o "criterio" sin ese anclaje es la
+  señal de que se está rellenando, no contando algo que pasó.
+
 ## Antes de escribir una sola línea
 
 Lee, en este orden:
