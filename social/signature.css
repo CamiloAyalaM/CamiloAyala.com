@@ -186,37 +186,45 @@ html, body { background: #fff; }
 }
 
 /* ── El dato ─────────────────────────────────────────────── */
+/* La escala la elige la plantilla según cuántos caracteres tiene la cifra.
+   La unidad nunca va en línea con el número: ese fue el desborde que
+   LogiMiles detectó a ojo y que aquí rompe el build. */
 .stat-n {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 232px;
   line-height: .88;
   letter-spacing: -.045em;
   color: var(--ink);
 }
-.stat-n .unit {
-  font-size: .34em;
-  color: var(--acc);
+.stat-n--lg { font-size: 232px; }
+.stat-n--md { font-size: 196px; }
+.stat-n--sm { font-size: 164px; }
+
+.stat-u {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 62px;
+  line-height: 1.1;
   letter-spacing: -.02em;
-  margin-left: .06em;
+  color: var(--acc);
+  margin-top: 10px;
 }
 .stat-l {
   font-size: 28px;
   line-height: 1.4;
   color: var(--ink2);
-  margin-top: 22px;
+  margin-top: 24px;
   max-width: 26ch;
 }
 
 /* ── Cita ────────────────────────────────────────────────── */
 .quote-mark {
   font-family: var(--display);
-  font-size: 180px;
+  font-size: 140px;
   font-weight: 700;
-  line-height: .6;
+  line-height: .74;
   color: var(--acc);
   opacity: .30;
-  height: 96px;
 }
 
 /* ── Píldora ─────────────────────────────────────────────── */
@@ -235,13 +243,15 @@ html, body { background: #fff; }
 .sig--dark .pill { color: var(--dark); }
 
 /* ── Marca de esquina ────────────────────────────────────── */
+/* El isotipo oficial no es cuadrado: viewBox 125.55 x 144.42.
+   La altura se deja libre para no deformarlo. */
 .mark {
-  width: 84px;
-  height: 84px;
+  width: 74px;
+  height: auto;
   flex: none;
   opacity: .92;
 }
-.sig--banner .mark { width: 60px; height: 60px; }
+.sig--banner .mark { width: 54px; }
 
 /* ── Retrato ─────────────────────────────────────────────── */
 .portrait {

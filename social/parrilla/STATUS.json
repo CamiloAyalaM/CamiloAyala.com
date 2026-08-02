@@ -1,0 +1,84 @@
+{
+  "piezas": {
+    "llegue-desde-el-diseno": {
+      "hash": "8ed53888b01287a5",
+      "estado": "exportada",
+      "archivo": "llegue-desde-el-diseno.png",
+      "paginas": 1,
+      "exportada": "2026-08-02T03:19:40.427Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "quien-preguntaba-por-la-ia": {
+      "hash": "c2f8033a82fb1f65",
+      "estado": "exportada",
+      "archivo": "quien-preguntaba-por-la-ia.png",
+      "paginas": 1,
+      "exportada": "2026-08-02T03:19:41.898Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "diagnosticar-antes-de-resolver": {
+      "hash": "36eb76ae6678ccfd",
+      "estado": "exportada",
+      "archivo": "diagnosticar-antes-de-resolver.pdf",
+      "paginas": 8,
+      "exportada": "2026-08-02T03:19:43.066Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "el-equipo-que-tenia-razon": {
+      "hash": "d835515a42d6fcec",
+      "estado": "exportada",
+      "archivo": "el-equipo-que-tenia-razon.png",
+      "paginas": 1,
+      "exportada": "2026-08-02T03:19:44.289Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "tocar-y-decidir": {
+      "hash": "916ee6112c4c9bd0",
+      "estado": "exportada",
+      "archivo": "tocar-y-decidir.png",
+      "paginas": 1,
+      "exportada": "2026-08-02T03:19:45.670Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "ensenar-ia-a-directivos": {
+      "hash": "1e4510358de2943f",
+      "estado": "exportada",
+      "archivo": "ensenar-ia-a-directivos.png",
+      "paginas": 1,
+      "exportada": "2026-08-02T03:19:46.906Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "donde-la-ia-estorba": {
+      "hash": "34fd336568a6af83",
+      "estado": "exportada",
+      "archivo": "donde-la-ia-estorba.pdf",
+      "paginas": 8,
+      "exportada": "2026-08-02T03:19:48.059Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    },
+    "durero-115-mil": {
+      "hash": "f0a14f4500bf5822",
+      "estado": "exportada",
+      "archivo": "durero-115-mil.png",
+      "paginas": 1,
+      "exportada": "2026-08-02T03:19:49.366Z",
+      "programada": null,
+      "publicada": null,
+      "urn": null
+    }
+  }
+}

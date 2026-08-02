@@ -38,3 +38,8 @@ pids/
 .next/
 out/
 .cache/
+
+# Motor de contenidos social — salida, no fuente
+social/parrilla/html/
+social/parrilla/export/
+social/parrilla/programados.json

@@ -217,28 +217,29 @@ Breakpoints principales en el CSS:
 @media (max-width: 768px) { /* Mobile */ }
 ```
 
-## 🔗 Integración LinkedIn (Futuro)
+## 🔗 Integración LinkedIn
 
-El blog actualmente usa datos estáticos. Para **integración automática** con LinkedIn:
-
-### Opción 1: Manual
-Actualiza `src/data/blog.ts` cada vez que publiques en LinkedIn.
-
-### Opción 2: Automático con n8n (Avanzado)
+El repositorio incluye el **motor de contenidos** del perfil personal de
+LinkedIn: escribe la parrilla, genera las piezas gráficas con el sistema de
+marca, las programa en LinkedIn y devuelve lo publicado al blog de este sitio.
 
 ```
-LinkedIn API
-    ↓
-n8n Workflow (cada 6h)
-    ↓
-Cloudflare KV
-    ↓
-Astro fetch + build
-    ↓
-Blog actualizado automáticamente
+piezas.json  →  HTML  →  PNG/PDF  →  composer de LinkedIn
+                                            ↓
+                              src/data/linkedin-posts.json
+                                            ↓
+                                   src/data/blog.ts
 ```
 
-Instrucciones en `ASTRO_GUIDE.md`
+```bash
+npm run social:tokens     # paleta y validación de contraste
+npm run social:build      # parrilla → HTML (falla si hay una cifra sin fuente)
+npm run social:export     # HTML → PNG/PDF (falla si hay desborde o contraste bajo)
+npm run social:parrilla   # → PARRILLA.md legible
+npm run social:sync       # lo publicado → blog del sitio
+```
+
+Manual completo en **[social/README.md](./social/README.md)**.
 
 ## 🚢 Deploy
 

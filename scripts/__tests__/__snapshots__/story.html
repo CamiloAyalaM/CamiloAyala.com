@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>story</title>
+<link rel="stylesheet" href="../../signature.css">
+
+</head><body>
+<div class="sig sig--story sig--light" data-slug="fixture">
+  <div class="cut-ring" style="width:760px;height:760px;right:-190px;bottom:-230px"></div>
+  
+  <div class="tag">Kicker de prueba</div>
+  <h1 class="h" style="margin-top:64px">Historia con <em class="hl">acento</em>.</h1>
+  <div class="foot">
+    <div class="src">camiloayala.com</div>
+    <svg class="mark" aria-label="Camilo Ayala" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125.55 144.42">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #231f20;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <polygon class="cls-1" points="58.3 56.75 36.91 98.07 52.68 98.07 66.28 71.25 58.3 56.75"/>
+      <polygon class="cls-1" points="70.18 33.81 62.26 49.1 74.89 72.07 74.87 72.08 89.17 98.07 105.02 97.98 70.18 33.81"/>
+      <path class="cls-1" d="M72.1,12.99c16.99,0,32.34,7.24,43.17,18.78l10.28-7.55C112.31,9.37,93.1,0,71.77,0,34.6,0,3.96,28.16,0,64.28h13.44c3.9-28.88,28.77-51.29,58.67-51.29"/>
+      <path class="cls-1" d="M115.27,112.66c-10.82,11.54-26.18,18.78-43.17,18.78-29.9,0-54.76-22.42-58.67-51.29H0c3.97,35.98,34.61,64.27,71.77,64.27,21.34,0,40.51-9.43,53.65-24.31l-10.15-7.45Z"/>
+    </g>
+  </g>
+</svg>
+  </div>
+</div>
+
+<pre id="qa" hidden></pre>
+<script>
+(function () {
+  function lum(c) {
+    var f = function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+  }
+  function rgb(s) {
+    var m = /rgba?\(([^)]+)\)/.exec(s || '');
+    if (!m) return null;
+    var p = m[1].split(/[,\s\/]+/).filter(Boolean).map(Number);
+    return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+  }
+  function bgOf(el) {
+    for (var n = el; n && n !== document.documentElement; n = n.parentElement) {
+      var c = rgb(getComputedStyle(n).backgroundColor);
+      if (c && c[3] > 0.5) return c;
+    }
+    return [255, 255, 255, 1];
+  }
+  var overflow = [], contrast = [];
+  document.querySelectorAll('.sig *').forEach(function (el) {
+    // El SVG del isotipo lleva un <title> no visible: no es texto de la pieza.
+    if (el.closest('svg')) return;
+    var name = el.classList.value || el.tagName;
+    var txt = (el.textContent || '').trim();
+    var direct = Array.prototype.some.call(el.childNodes, function (n) {
+      return n.nodeType === 3 && n.textContent.trim();
+    });
+    var cs = getComputedStyle(el);
+
+    // El desborde que importa es el que el lienzo recorta, no el que
+    // line-height deja asomar unos pixeles. .sig tiene overflow:hidden,
+    // asi que se compara contra sus bordes reales.
+    if (direct && txt) {
+      var canvas = el.closest('.sig');
+      var cr = canvas.getBoundingClientRect();
+      var r = el.getBoundingClientRect();
+      var fuera = Math.max(
+        cr.left - r.left, r.right - cr.right,
+        cr.top - r.top, r.bottom - cr.bottom
+      );
+      if (fuera > 1) {
+        overflow.push({
+          sel: name,
+          w: Math.round(r.width) + '/' + Math.round(cr.width),
+          h: Math.round(fuera) + 'px fuera del lienzo',
+          txt: txt.slice(0, 60)
+        });
+      }
+    }
+    if (!direct || !txt) return;
+    var fg = rgb(cs.color), bg = bgOf(el);
+    if (!fg) return;
+    if (fg[3] < 1) fg = [0, 1, 2].map(function (i) { return Math.round(fg[3] * fg[i] + (1 - fg[3]) * bg[i]); });
+    var a = lum(fg), b = lum(bg);
+    var ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    var size = parseFloat(cs.fontSize), weight = parseInt(cs.fontWeight, 10) || 400;
+    var need = (size >= 24 || (size >= 18.66 && weight >= 700)) ? 3 : 4.5;
+    if (ratio < need) {
+      contrast.push({
+        sel: name,
+        ratio: Math.round(ratio * 100) / 100,
+        need: need, size: Math.round(size), txt: txt.slice(0, 60)
+      });
+    }
+  });
+  document.getElementById('qa').textContent = JSON.stringify({ overflow: overflow, contrast: contrast });
+})();
+</script>
+</body></html>

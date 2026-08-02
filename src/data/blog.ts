@@ -1,4 +1,32 @@
-export const blogPosts = [
+import linkedinPosts from './linkedin-posts.json';
+
+const PERFIL = 'https://www.linkedin.com/in/camiloayalam/';
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  date: Date;
+  excerpt: string;
+  tags: string[];
+  reactions: number;
+  featured: boolean;
+  /** Enlace a la publicación real en LinkedIn. Sin él, se cae al perfil. */
+  url: string;
+  content?: string;
+}
+
+/**
+ * Publicaciones sincronizadas desde el motor social.
+ * Las escribe scripts/sync-sitio.mjs cuando una pieza ya salió en LinkedIn:
+ * no se editan a mano.
+ */
+const desdeLinkedIn: BlogPost[] = (linkedinPosts as any[]).map((p) => ({
+  ...p,
+  date: new Date(p.date),
+  url: p.url ?? PERFIL,
+}));
+
+const postsEstaticos = [
   {
     id: 'diseño-generativo-ia',
     title: 'Diseño generativo: no es futurismo, es conversación',
@@ -161,12 +189,25 @@ ECADE fue recordarme por qué la docencia importa. Porque el futuro del diseño 
   }
 ];
 
+/**
+ * Lo publicado en LinkedIn va primero; los posts estáticos quedan como archivo.
+ * Si un id coincide, gana el de LinkedIn: trae la URL real de la publicación.
+ */
+const idsDeLinkedIn = new Set(desdeLinkedIn.map((p) => p.id));
+
+export const blogPosts: BlogPost[] = [
+  ...desdeLinkedIn,
+  ...postsEstaticos
+    .filter((p) => !idsDeLinkedIn.has(p.id))
+    .map((p) => ({ ...p, featured: p.featured ?? false, url: PERFIL })),
+];
+
 export function getFeaturedPosts() {
   return blogPosts.filter(post => post.featured).sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
 export function getAllPosts() {
-  return blogPosts.sort((a, b) => b.date.getTime() - a.date.getTime());
+  return [...blogPosts].sort((a, b) => b.date.getTime() - a.date.getTime());
 }
 
 export function getPostById(id: string) {

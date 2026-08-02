@@ -2,12 +2,21 @@
   "name": "camiloayala-astro",
   "type": "module",
   "version": "1.0.0",
-  "description": "Camilo Ayala - Diseño Estratégico, Marketing & Comunicación Digital",
+  "description": "Camilo Ayala - Dise\u00f1o Estrat\u00e9gico, Marketing & Comunicaci\u00f3n Digital",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "social:tokens": "node scripts/build-tokens.mjs && node scripts/check-contrast.mjs",
+    "social:build": "node scripts/build-social.mjs",
+    "social:export": "node scripts/export-social.mjs",
+    "social:parrilla": "node scripts/parrilla-md.mjs",
+    "social:bridge": "node scripts/img-bridge.mjs",
+    "social:verify": "node scripts/verify-scheduled.mjs",
+    "social:metrics": "node scripts/metrics.mjs",
+    "social:sync": "node scripts/sync-sitio.mjs",
+    "social:test": "node scripts/__tests__/templates.snapshot.mjs && node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "astro": "^4.4.0",

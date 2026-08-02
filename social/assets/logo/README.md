@@ -1,56 +1,45 @@
 # Marca — activos para piezas sociales
 
-## Qué hay aquí
+## Los archivos oficiales
 
-| Archivo | Uso |
-|---|---|
-| `isotipo.svg` | Monograma CA. Marca de esquina en toda pieza. Vector, nítido a cualquier tamaño. |
-| `isotipo-blanco.svg` | Igual, para fondos oscuros. |
+Los vectores de marca viven en `public/assets/img/` y **no se duplican aquí**.
+Las plantillas los leen desde ahí:
 
-El **lockup horizontal** (isotipo + logotipo) no se duplica aquí: vive en
-`public/assets/img/Camilo-Ayala-logo-retina.png` y su variante `-white`, y las
-plantillas lo referencian desde ahí.
-
-## Procedencia del vector
-
-`isotipo.svg` es una reconstrucción geométrica medida sobre
-`Camilo-Ayala-logo-retina.png` (1200×400), no un autotrace. Lo que se midió:
-
-| Elemento | Valor | Precisión |
+| Archivo | Uso | viewBox |
 |---|---|---|
-| Centro del anillo | (232.77, 199.46) px | — |
-| Radio exterior | 119.91 px | residuo medio **0.17 px**, máx 0.43 px |
-| Radio interior | 98.25 px | desviación **0.33 px** |
-| Grosor del anillo | 21.66 px | — |
-| Apertura derecha | ±41.9° | cortes radiales |
-| Apertura izquierda | 173.7°–186.3° | cortes radiales |
-| Trazo de la A | ~23 px | — |
-| Diagonales de la A | pendiente ~1.85 (61.6°) | las tres paralelas entre sí |
+| `CA-ISO-Black.svg` | Isotipo, marca de esquina sobre fondo claro | 125.55 × 144.42 |
+| `CA-ISO-White.svg` | Isotipo sobre fondo oscuro | 125.55 × 144.42 |
+| `CA-Logo-Black.svg` | Lockup horizontal sobre claro | 462.93 × 95.97 |
+| `CA-Logo-White.svg` | Lockup horizontal sobre oscuro | 462.93 × 95.97 |
 
-El residuo de 0.17 px sobre el borde exterior confirma que el arco **es una
-circunferencia real**, no una curva dibujada a mano. La A es lineal a trozos, así
-que sus vértices se recuperaron exactamente; no hay aproximación de curvas.
+Con estos vectores, el isotipo se rasteriza nítido a cualquier tamaño y el
+`banner` de 1584×396 deja de depender del PNG a 1200 px. La brecha de assets que
+este sistema había anotado como pendiente **está cerrada**.
 
-Verificación: el SVG se rasterizó a 256×256 con Chrome headless y se comparó
-píxel a píxel contra el original recortado. **95.2 % de coincidencia**, con la
-discrepancia repartida uniformemente por los bordes (antialiasing) y sin ninguna
-agrupación densa — el peor bloque de 8×8 px tiene 20 de 64 píxeles distintos, y
-todos en perímetro.
+## Notas de uso
 
-## Lo que falta
+- **El isotipo no es cuadrado** (relación 0.87). En `signature.css`, `.mark` fija
+  solo el ancho y deja `height: auto`. Nunca se le imponen ancho y alto iguales:
+  lo deforma.
+- **El negro oficial es `#231f20`**, no `#0a0a0a`. Es el que traen los SVG y es el
+  que se usa. No se ajusta para «igualar» la paleta.
+- **El monograma es monocromo.** El dorado es el acento del sistema y **nunca
+  toca la marca**. Regla heredada: no se recolorea un logo para que combine con
+  una rampa generada.
+- No se rota, no se le añaden efectos, no se redibuja.
+- Área de respeto mínima: el radio del propio anillo dividido entre dos.
 
-**El logotipo «CAMILO AYALA» sigue siendo raster.** Es una tipografía de plantilla
-con cortes en cada letra; a diferencia del monograma no se deriva de una fórmula
-geométrica, así que reconstruirla exigiría redibujar doce glifos. Para el `banner`
-de 1584×396 el PNG a 1200 px de ancho se escala 1.1× y aguanta, pero si aparece el
-`.ai` o el `.svg` original conviene sustituirlo.
+## Sobre la geometría
 
-Prioridad baja: el isotipo, que es el que se usa a tamaño pequeño y en cada pieza,
-ya está resuelto.
+Antes de que aparecieran estos SVG, el sistema reconstruyó el isotipo midiendo el
+PNG a 1200×400. Esa reconstrucción se descartó al llegar los vectores oficiales,
+pero dejó dos datos que siguen siendo útiles para el registro visual:
 
-## Reglas de uso
+- El arco de la C **es una circunferencia real** (residuo medio de 0.17 px sobre
+  el borde exterior), con aperturas de 84.7° a la derecha y 13.5° en el flanco
+  izquierdo, y cortes radiales.
+- Las tres diagonales de la A son **paralelas**, con pendiente ≈ 1.85 (61.6°).
 
-- El monograma es **monocromo**: negro `#0a0a0a` o blanco. El dorado `#b6903a` es
-  el acento del sistema y **nunca toca la marca**.
-- No se recolorea, no se rota, no se le añaden efectos.
-- Área de respeto mínima alrededor: el radio del propio anillo dividido entre dos.
+De ahí sale «el corte», el recurso gráfico del sistema: `.cut-rule`, `.cut-ring`
+y `.cut-frame` en `social/signature.css` reproducen esa apertura de 84.7° en vez
+de inventar un ángulo arbitrario.
