@@ -105,7 +105,7 @@ export const services = [
     title: 'Transformación Digital & CRM',
     description: 'SEO, SEM, Salesforce y analítica de datos al servicio de los KPIs del negocio, de la auditoría a la operación.',
     tags: ['SEO · SEM', 'Salesforce', 'Analítica'],
-    fullDescription: 'De la auditoría técnica a la operación: Google Analytics, Salesforce, automatización y campañas con ROI demostrable, integradas a la estrategia de crecimiento de la organización.'
+    fullDescription: 'De la auditoría técnica a la operación: Google Analytics, Salesforce, automatización y campañas con ROI demostrable, integradas a la estrategia de crecimiento de la organización. El objetivo no es que exista la analítica, sino que los equipos lean sus propios indicadores y decidan sobre evidencia.'
   },
   {
     number: '04',
@@ -117,9 +117,9 @@ export const services = [
   {
     number: '05',
     title: 'IA & Diseño Generativo',
-    description: 'Adopción de IA en procesos creativos y de negocio, con respaldo académico: tesis de maestría y paper internacional peer-reviewed.',
-    tags: ['IA Aplicada', 'Co-creación', 'Investigación'],
-    fullDescription: 'Asesoría en integración de IA y diseño generativo en flujos creativos y organizacionales, fundamentada en investigación publicada (DOI) y presentada en la European Conference on Arts, Design & Education (Oporto, 2022).'
+    description: 'Adopción de IA donde le sirve al negocio y no donde está de moda: criterio para verificar lo que produce y acompañamiento a los equipos que van a usarla. Con respaldo académico: tesis de maestría y paper internacional peer-reviewed.',
+    tags: ['Criterio sobre IA', 'Adopción en Equipos', 'Investigación'],
+    fullDescription: 'Asesoría en integración de IA y diseño generativo en flujos creativos y organizacionales: dónde aporta valor real, cómo verificar lo que entrega antes de decidir con ello y cómo liderar la adopción desde adentro, con los equipos, en vez de imponerla por directriz. Fundamentada en investigación publicada (DOI) y presentada en la European Conference on Arts, Design & Education (Oporto, 2022).'
   },
   {
     number: '06',
@@ -208,7 +208,8 @@ export const certifications = [
 export const aboutTags = [
   'Dirección Estratégica', 'Liderazgo de Equipos', 'Growth & Admisiones', 'Marketing Digital',
   'CRM · Salesforce', 'Analítica de Datos', 'UX / CX', 'IA & Diseño Generativo',
-  'Comunicación Digital', 'Docencia & Investigación'
+  'Comunicación Digital', 'Docencia & Investigación', 'Criterio sobre IA',
+  'Decisiones con Datos', 'Gestión del Cambio'
 ];
 
 export const clients = [
