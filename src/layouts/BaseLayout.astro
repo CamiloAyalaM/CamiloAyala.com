@@ -21,6 +21,7 @@ const canonicalURL = new URL(Astro.url.pathname, url);
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
+  <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XZBQ6EHZEP"></script>
   <script is:inline>
@@ -28,10 +29,23 @@ const canonicalURL = new URL(Astro.url.pathname, url);
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
-    gtag('config', 'G-XZBQ6EHZEP');
+    // Tráfico interno: abrir el sitio una vez con ?interno=1 marca este
+    // navegador (localStorage) y sus visitas se envían con
+    // traffic_type=internal, que el filtro de datos de GA4 excluye.
+    // ?interno=0 lo desmarca. Funciona aunque cambie la IP (móvil).
+    (function () {
+      try {
+        var p = new URLSearchParams(location.search).get('interno');
+        if (p === '1') localStorage.setItem('ca_internal', '1');
+        if (p === '0') localStorage.removeItem('ca_internal');
+        var cfg = localStorage.getItem('ca_internal') === '1' ? { traffic_type: 'internal' } : {};
+        gtag('config', 'G-XZBQ6EHZEP', cfg);
+      } catch (e) {
+        gtag('config', 'G-XZBQ6EHZEP');
+      }
+    })();
   </script>
 
-  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <meta name="google-site-verification" content="zqeBs-T0tEhORfloTaqVnaOdNqKDfMiH3OyB-9ZICVo" />
   <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion');</script>
@@ -197,5 +211,52 @@ const canonicalURL = new URL(Astro.url.pathname, url);
 
 <body>
   <slot />
+  <script is:inline>
+    // Medición de contacto (GA4). Eventos:
+    //  - generate_lead   clic en el email (intención real de contacto)
+    //  - contact_click   clic en email, LinkedIn, Behance u ORCID (method, link_location)
+    //  - cta_click       clic en "Hablemos"/"Contacto" que lleva a #contacto
+    //  - contact_view    la sección de contacto entra en pantalla (1 vez por página)
+    (function () {
+      function where(el) {
+        var s = el.closest('section[id], nav, footer');
+        if (!s) return 'otro';
+        return s.id || s.tagName.toLowerCase();
+      }
+      function methodOf(href) {
+        if (href.indexOf('mailto:') === 0) return 'email';
+        if (href.indexOf('linkedin.com') > -1) return 'linkedin';
+        if (href.indexOf('behance.net') > -1) return 'behance';
+        if (href.indexOf('orcid.org') > -1) return 'orcid';
+        return null;
+      }
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest && ev.target.closest('a[href]');
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.getAttribute('href') || '';
+        var loc = where(a);
+        if (href === '#contacto') {
+          gtag('event', 'cta_click', { link_location: loc, link_text: (a.textContent || '').trim().slice(0, 40) });
+          return;
+        }
+        var m = methodOf(href);
+        if (!m) return;
+        gtag('event', 'contact_click', { method: m, link_location: loc, link_url: href });
+        if (m === 'email') gtag('event', 'generate_lead', { method: 'email', link_location: loc });
+      }, true);
+
+      (function () {
+        var sec = document.getElementById('contacto');
+        if (!sec || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            if (typeof gtag === 'function') gtag('event', 'contact_view');
+            io.disconnect();
+          }
+        }, { threshold: 0.4 });
+        io.observe(sec);
+      })();
+    })();
+  </script>
 </body>
 </html>
